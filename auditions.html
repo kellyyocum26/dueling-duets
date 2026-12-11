@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auditions · Dueling Duets</title>
+<meta name="description" content="Listen to new songs from songwriters, record a cover, and apply to audition and request the song rights.">
+<meta name="theme-color" content="#120D0B">
+<link rel="canonical" href="https://duelingduets.com/auditions">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dueling Duets">
+<meta name="application-name" content="Dueling Duets">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dueling Duets">
+<meta property="og:url" content="https://duelingduets.com/auditions">
+<meta property="og:title" content="Auditions · Dueling Duets">
+<meta property="og:description" content="Hear new songs first. Sing a cover, apply to the songwriter and request the rights.">
+<meta property="og:image" content="https://duelingduets.com/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dueling Duets auditions: singers and bands apply to songwriters with a cover.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auditions · Dueling Duets">
+<meta name="twitter:description" content="Hear new songs first. Sing a cover, apply to the songwriter and request the rights.">
+<meta name="twitter:image" content="https://duelingduets.com/og-home.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#120D0B}
+*{box-sizing:border-box}
+a{color:#F2C14E}a:hover{color:#FBE3A3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.card{background:#1C1513;border:1px solid #2E2320;border-radius:22px}
+.chip{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid #3A2C27;font:500 14px Inter,sans-serif;cursor:pointer}
+.in{width:100%;min-height:48px;border-radius:12px;border:1px solid #3A2C27;background:#160F0D;color:#F3EDE2;font:400 15px Inter,sans-serif;padding:0 14px}
+.lab{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.eq i{display:block;width:4px;border-radius:2px;background:#F2C14E;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .9s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .4s ease both}
+@media (prefers-reduced-motion:reduce){.eq i,.spin,.rise{animation:none}}
+@media (max-width:640px){nav>div{order:3;flex:1 1 100%!important}nav>a.btn{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="font-family: Inter, sans-serif; color: #F3EDE2; background: #120D0B; min-height: 100vh;">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(18,13,11,.88); backdrop-filter: blur(12px); border-bottom: 1px solid #241B18;">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;">
+<a href="/" aria-label="Dueling Duets, home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F3EDE2;"><svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg><span style="font: 600 21px/1 Inter, sans-serif; letter-spacing: -0.035em;">dueling<span style="color: #F2C14E;">duets</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; flex: 1; font-size: 15px;">
+<a href="/#contests" style="color: #CFC5BA; text-decoration: none;">Contests</a>
+<a href="/#writers" style="color: #CFC5BA; text-decoration: none;">Writers Room</a>
+<a href="/auditions" style="color: #F3EDE2; text-decoration: none; font-weight: 600;">Auditions</a>
+<a href="/#events" style="color: #CFC5BA; text-decoration: none;">Events</a>
+</div>
+<a href="/login" style="color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center;">Sign in</a>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between;">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #241A17; border: 1px solid #3A2C27; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #F2C14E;">Auditions</div>
+<h1 style="margin: 0; font: 800 clamp(40px, 5.6vw, 68px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.025em;">Hear it first. Sing it. <span style="color: #E5484D;">Make it yours.</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D0C6BB; max-width: 600px;">Songwriters share demos looking for the right voice. Listen, record your cover, and apply to the writer for an audition and the rights to the song.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 0 1 420px;">
+<div style="padding: 14px; border-radius: 16px; background: #1C1513; border: 1px solid #2E2320;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif; color: #F2C14E;">1</div><div style="font-size: 13px; color: #CFC5BA;">Listen to demos</div></div>
+<div style="padding: 14px; border-radius: 16px; background: #1C1513; border: 1px solid #2E2320;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif; color: #F2C14E;">2</div><div style="font-size: 13px; color: #CFC5BA;">Record a cover</div></div>
+<div style="padding: 14px; border-radius: 16px; background: #1C1513; border: 1px solid #2E2320;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif; color: #F2C14E;">3</div><div style="font-size: 13px; color: #CFC5BA;">Request the rights</div></div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+<div role="group" aria-label="Filter by style" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="background: {{ f.bg }}; color: {{ f.fg }}; border-color: {{ f.border }};">{{ f.label }}</button></sc-for>
+</div>
+<span style="padding: 8px 14px; border-radius: 999px; border: 1px dashed #3A2C27; font-size: 13px; color: #B9AEA3;">Sample demos</span>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+<sc-for list="{{ demos }}" as="d" hint-placeholder-count="6">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; border-color: {{ d.border }};">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="padding: 5px 10px; border-radius: 999px; background: #241A17; font-size: 12px; font-weight: 600; color: #CFC5BA;">{{ d.genre }}</span><span style="font-size: 12px; font-weight: 600; color: #8FD1A6;">{{ d.open }}</span></div>
+<div><div style="font: 700 21px/1.15 'Bricolage Grotesque', sans-serif;">{{ d.title }}</div><div style="font-size: 14px; color: #B9AEA3; margin-top: 4px;">by {{ d.writer }} · looking for {{ d.wants }}</div></div>
+<div style="display: flex; align-items: center; gap: 12px;">
+<button type="button" onClick="{{ d.toggle }}" aria-label="{{ d.playLabel }}" style="width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: #C62B36; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+<sc-if value="{{ d.paused }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></sc-if>
+<sc-if value="{{ d.playing }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#FFFFFF"></path></svg></sc-if>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; align-items: flex-end; gap: 2px; height: 30px;">
+<sc-for list="{{ d.bars }}" as="b" hint-placeholder-count="28"><span style="flex: 1; border-radius: 2px; height: {{ b.h }}; background: {{ b.c }};"></span></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9C9088;"><span>{{ d.pos }}</span><span>{{ d.len }} · preview</span></div>
+</div>
+</div>
+<button type="button" class="btn" onClick="{{ d.apply }}" style="background: {{ d.applyBg }}; color: {{ d.applyFg }};">{{ d.applyLabel }}</button>
+</div>
+</sc-for>
+</div>
+
+<aside class="card" style="flex: 1 1 340px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 88px;">
+<sc-if value="{{ noPick }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 0; font: 700 22px 'Bricolage Grotesque', sans-serif;">Apply to audition</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #CFC5BA;">Pick a demo and tap <strong style="color: #F3EDE2;">Audition for this song</strong>. You'll send the songwriter your cover and ask for the rights you need.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px;">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9C9088;">Your auditions</div>
+<sc-for list="{{ mine }}" as="m" hint-placeholder-count="1">
+<div class="rise" style="padding: 14px; border-radius: 16px; background: #231916; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; gap: 8px;"><strong>{{ m.title }}</strong><span style="font-size: 12px; color: #F2C14E; font-weight: 600;">{{ m.stage }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;"><sc-for list="{{ m.steps }}" as="ms" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: {{ ms.fg }};"><span style="height: 4px; border-radius: 4px; background: {{ ms.bar }};"></span>{{ ms.label }}</span></sc-for></div>
+</div>
+</sc-for>
+<sc-if value="{{ noMine }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #9C9088;">None yet.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ picked }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;"><div><div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #F2C14E;">Audition for</div><h2 style="margin: 4px 0 0; font: 700 22px 'Bricolage Grotesque', sans-serif;">{{ pickTitle }}</h2><div style="font-size: 13px; color: #B9AEA3;">by {{ pickWriter }}</div></div><button type="button" onClick="{{ close }}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #3A2C27; background: transparent; color: #CFC5BA; font-size: 20px; cursor: pointer;">×</button></div>
+
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+<label class="lab">Your name or band<input class="in" type="text" placeholder="e.g. The Mistletones" value="{{ who }}" onChange="{{ setWho }}"></label>
+<label class="lab">Link to your cover<input class="in" type="url" placeholder="TikTok, Instagram, YouTube, SoundCloud…" value="{{ link }}" onChange="{{ setLink }}"><span style="font-weight: 400; font-size: 12px; color: #9C9088;">Or upload an audio or video file once sign-in is live.</span></label>
+<div class="lab">Rights you're asking for
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{ rights }}" as="r" hint-placeholder-count="3"><button type="button" class="chip" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="background: {{ r.bg }}; color: {{ r.fg }};">{{ r.label }}</button></sc-for></div>
+<span style="font-weight: 400; font-size: 13px; color: #CFC5BA;">{{ rightsNote }}</span></div>
+<label class="lab">Message to the songwriter<textarea class="in" rows="3" placeholder="Why this song fits your voice…" style="padding: 12px 14px; min-height: 90px; resize: vertical;"></textarea></label>
+<button type="button" class="btn" onClick="{{ send }}" style="background: {{ sendBg }}; color: #FFFFFF;">{{ sendLabel }}</button>
+</sc-if>
+
+<sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #160F0D; border: 1px solid #2E2320;">
+<sc-for list="{{ sendSteps }}" as="ss" hint-placeholder-count="5">
+<div class="rise" style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: {{ ss.fg }};">
+<span style="width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid {{ ss.fg }}; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">
+<sc-if value="{{ ss.busy }}" hint-placeholder-val="{{ false }}"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="3" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if>{{ ss.mark }}</span>{{ ss.label }}</div>
+</sc-for>
+</div>
+<sc-if value="{{ sentDone }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{ close }}" style="background: #241A17; color: #F3EDE2; border: 1px solid #3A2C27;">Back to demos</button></sc-if>
+</sc-if>
+</sc-if>
+</aside>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px;">
+<div class="card" style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: linear-gradient(120deg, #2A1512, #1C1513 55%, #2A2212);">
+<div style="flex: 1 1 420px; min-width: 0;"><h2 style="margin: 0 0 8px; font: 800 32px/1.1 'Bricolage Grotesque', sans-serif;">Write songs? Find your voice.</h2><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6CCC1;">Post a demo for auditions. Hear singers and bands cover it, shortlist your favourites, and agree the rights, all from your Writers Room.</p></div>
+<a href="/login" class="btn" style="background: #F2C14E; color: #120D0B;">Post a demo</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #241B18;"><div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; color: #B9AEA3;"><span>© Dueling Duets</span><span style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="/" style="color: #CFC5BA;">Home</a><a href="/auditions" style="color: #CFC5BA;">Auditions</a><a href="/campmaid" style="color: #CFC5BA;">CampMaid contest</a></span></div></footer>
+</div>
+</template>
+<script src="/preact.min.umd.js"></script>
+<script src="/runtime.js"></script>
+<script src="/pwa.js" defer></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { filter: 'All', playing: null, pos: 0, pick: null, who: '', link: '', right: 0, step: -1, applied: {}, mine: [] };
+    this.demos = [
+      { id: 'd1', title: 'Snowed In With You', writer: 'June R.', genre: 'Pop', wants: 'a duet', len: 72, open: 'Open · 6 days left' },
+      { id: 'd2', title: 'Last Call in Durango', writer: 'Wes T.', genre: 'Country', wants: 'a male lead', len: 80, open: 'Open · 12 days left' },
+      { id: 'd3', title: 'Two Hearts, One Mic', writer: 'Ana M.', genre: 'Soul', wants: 'a duet', len: 64, open: 'Open · 3 days left' },
+      { id: 'd4', title: 'Neon Porch Light', writer: 'Cal B.', genre: 'Rock', wants: 'a band', len: 75, open: 'Open · 9 days left' },
+      { id: 'd5', title: 'Paper Lanterns', writer: 'Mia K.', genre: 'Pop', wants: 'a female lead', len: 60, open: 'Open · 15 days left' },
+      { id: 'd6', title: 'Highway Hymn', writer: 'Wes T.', genre: 'Country', wants: 'a band', len: 70, open: 'Open · 20 days left' }
+    ];
+    this.shapes = {};
+    this.demos.forEach((d, k) => { this.shapes[d.id] = Array.from({ length: 28 }, (_, i) => 25 + Math.round(70 * Math.abs(Math.sin((i + 1) * (k + 2) * 0.37)))); });
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.sendT); }
+  toggle(d) {
+    clearInterval(this.tick);
+    if (this.state.playing === d.id) { this.setState({ playing: null }); return; }
+    this.setState({ playing: d.id, pos: 0 });
+    this.tick = setInterval(() => { const p = this.state.pos + 0.5; if (p >= d.len) { clearInterval(this.tick); this.setState({ playing: null, pos: 0 }); } else this.setState({ pos: p }); }, 500);
+  }
+  renderVals() {
+    const s = this.state, self = this;
+    const mmss = (sec) => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+    const filters = ['All', 'Pop', 'Country', 'Soul', 'Rock'].map((label) => ({ label, on: label === s.filter ? 'true' : 'false',
+      bg: label === s.filter ? '#F3EDE2' : '#1C1513', fg: label === s.filter ? '#120D0B' : '#E9E3D8', border: label === s.filter ? '#F3EDE2' : '#3A2C27', pick: () => this.setState({ filter: label }) }));
+    const demos = this.demos.filter((d) => s.filter === 'All' || d.genre === s.filter).map((d) => {
+      const playing = s.playing === d.id, frac = playing ? s.pos / d.len : 0, done = s.applied[d.id];
+      return Object.assign({}, d, { len: mmss(d.len), pos: playing ? mmss(s.pos) : '0:00', playing, paused: !playing, playLabel: (playing ? 'Pause ' : 'Play ') + d.title,
+        bars: this.shapes[d.id].map((h, i) => ({ h: (playing ? Math.max(18, h * (0.75 + 0.25 * Math.sin(s.pos * 6 + i))) : h) + '%', c: i / 28 < frac ? '#F2C14E' : '#3A2C27' })),
+        border: s.pick === d.id ? '#F2C14E' : '#2E2320',
+        applyLabel: done ? 'Audition sent' : 'Audition for this song', applyBg: done ? '#173A27' : '#241A17', applyFg: done ? '#8FD1A6' : '#F3EDE2',
+        toggle: () => self.toggle(d), apply: () => { if (!done) this.setState({ pick: d.id, step: -1 }); } }); });
+    const rightsDefs = [['Cover release', 'Release your recording of the song, with the writer credited and paid.'], ['Exclusive rights', 'Ask to buy the song outright, so only you can release it.'], ['Contest use', 'Use the song in a Dueling Duets contest campaign.']];
+    const rights = rightsDefs.map(([label], i) => ({ label, on: i === s.right ? 'true' : 'false', bg: i === s.right ? '#F3EDE2' : '#1C1513', fg: i === s.right ? '#120D0B' : '#E9E3D8', pick: () => this.setState({ right: i }) }));
+    const pickD = this.demos.find((d) => d.id === s.pick);
+    const ok = s.who.trim() && /^https?:\/\/.+\..+/.test(s.link.trim());
+    const labels = ['Checking your cover link', 'Matching it to the demo', 'Sending your request: ' + rightsDefs[s.right][0].toLowerCase(), 'Notifying ' + (pickD ? pickD.writer : 'the songwriter'), 'Sent. You can track it under Your auditions.'];
+    const sendSteps = labels.map((label, i) => ({ label, busy: i === s.step && s.step < 4, mark: i < s.step || (i === 4 && s.step >= 4) ? '✓' : '', fg: i < s.step || s.step >= 4 ? '#8FD1A6' : (i === s.step ? '#F2C14E' : '#5F5450') }));
+    const stageNames = ['Sent', 'Listened', 'Shortlisted', 'Rights offered'];
+    const mine = s.mine.map((m) => ({ title: m.title, stage: stageNames[m.stage], steps: stageNames.map((label, i) => ({ label, bar: i <= m.stage ? '#F2C14E' : '#3A2C27', fg: i <= m.stage ? '#E9E3D8' : '#7A6A62' })) }));
+    return {
+      filters, demos, rights, rightsNote: rightsDefs[s.right][1], mine, noMine: mine.length === 0,
+      picked: !!pickD, noPick: !pickD, pickTitle: pickD ? pickD.title : '', pickWriter: pickD ? pickD.writer : '',
+      formOpen: s.step < 0, sending: s.step >= 0, sentDone: s.step >= 4, sendSteps,
+      who: s.who, link: s.link, setWho: (e) => this.setState({ who: e.target.value }), setLink: (e) => this.setState({ link: e.target.value }),
+      sendBg: ok ? '#C62B36' : '#5A4A44', sendLabel: ok ? 'Send audition and request rights' : 'Add your name and cover link',
+      send: () => { if (!ok) return; this.setState({ step: 0 }); clearInterval(this.sendT);
+        this.sendT = setInterval(() => { const n = this.state.step + 1; if (n >= 4) { clearInterval(this.sendT); const a = Object.assign({}, this.state.applied); a[pickD.id] = true;
+          this.setState({ step: 4, applied: a, mine: [{ title: pickD.title, stage: 0 }].concat(this.state.mine) }); } else this.setState({ step: n }); }, 800); },
+      close: () => { clearInterval(this.sendT); this.setState({ pick: null, step: -1 }); }
+    };
+  }
+}
+mountDC(Component, {});
+</script>
+</body>
+</html>

@@ -84,6 +84,16 @@
       ]
     },
     {
+      "name": "Auditions",
+      "url": "/auditions",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "CampMaid contest",
       "url": "/campmaid",
       "icons": [

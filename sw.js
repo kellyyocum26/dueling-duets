@@ -1,9 +1,9 @@
 /* Dueling Duets service worker: works offline, loads fast, updates itself. */
-const VERSION = '20261211140851';
+const VERSION = '20261211141150';
 const CORE = `dd-core-${VERSION}`;
 const RUNTIME = `dd-runtime-${VERSION}`;
 const PRECACHE = [
-  '/', '/campmaid', '/login', '/admin', '/dashboard', '/admin/analytics', '/offline.html',
+  '/', '/campmaid', '/auditions', '/login', '/admin', '/dashboard', '/admin/analytics', '/offline.html',
   '/runtime.js', '/preact.min.umd.js', '/site.webmanifest',
   '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png',
   '/campmaid-logo-cream.png', '/durango-hero-graded.jpg', '/snowflakes-dim.svg', '/snowflakes-lit.svg'
