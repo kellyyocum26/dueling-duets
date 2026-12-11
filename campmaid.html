@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dueling Duets · CampMaid Christmas Karaoke Contest</title>
 <meta name="description" content="The CampMaid Christmas Duet Contest. Sing it karaoke, lip-sync it, dance it, or play it with your band. Post it, send us the link, and let likes and shares do the voting.">
 <meta name="theme-color" content="#0B1E15">
@@ -12,6 +12,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dueling Duets">
+<meta name="application-name" content="Dueling Duets">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dueling Duets">
 <meta property="og:url" content="https://duelingduets.com/campmaid">
@@ -224,6 +229,7 @@ section,footer{position:relative;z-index:1}
 </template>
 <script src="/preact.min.umd.js"></script>
 <script src="/runtime.js"></script>
+<script src="/pwa.js" defer></script>
 <script>
 class Component extends DCLogic {
   constructor(p) {

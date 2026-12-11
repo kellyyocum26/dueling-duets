@@ -1,0 +1,63 @@
+/* Dueling Duets service worker: works offline, loads fast, updates itself. */
+const VERSION = '20261211140420';
+const CORE = `dd-core-${VERSION}`;
+const RUNTIME = `dd-runtime-${VERSION}`;
+const PRECACHE = [
+  '/', '/campmaid', '/login', '/admin', '/dashboard', '/admin/analytics', '/offline.html',
+  '/runtime.js', '/preact.min.umd.js', '/site.webmanifest',
+  '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png',
+  '/campmaid-logo-cream.png', '/durango-hero-graded.jpg', '/snowflakes-dim.svg', '/snowflakes-lit.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CORE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CORE && k !== RUNTIME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Pages: network first (always fresh), fall back to cache, then the offline page
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => { const copy = res.clone(); caches.open(RUNTIME).then((c) => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('/offline.html')))
+    );
+    return;
+  }
+
+  // Google Fonts: serve from cache, refresh in the background
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.open(RUNTIME).then((c) => c.match(req).then((hit) => {
+        const net = fetch(req).then((res) => { c.put(req, res.clone()); return res; }).catch(() => hit);
+        return hit || net;
+      }))
+    );
+    return;
+  }
+
+  // Our own files: cache first, then network (and remember it)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then((c) => c.put(req, copy)); }
+        return res;
+      }))
+    );
+  }
+});

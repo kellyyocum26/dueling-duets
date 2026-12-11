@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
+  "headers": [
+    { "source": "/sw.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/" } ] },
+    { "source": "/site.webmanifest", "headers": [ { "key": "Content-Type", "value": "application/manifest+json" } ] }
+  ],
   "rewrites": [
-    { "source": "/campmaid/", "destination": "/campmaid.html" }
+    { "source": "/campmaid/", "destination": "/campmaid.html" },
+    { "source": "/admin/analytics", "destination": "/analytics.html" }
   ]
 }

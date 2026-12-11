@@ -4,7 +4,7 @@
   var h = preact.h;
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
-  var EVENTS = { onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', onmousemove: 'onMouseMove', onsubmit: 'onSubmit', onkeydown: 'onKeyDown' };
+  var EVENTS = { onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', onmousemove: 'onMouseMove', onmouseleave: 'onMouseLeave', onmouseenter: 'onMouseEnter', onsubmit: 'onSubmit', onkeydown: 'onKeyDown' };
 
   function lookup(path, scope) {
     if (path === 'true') return true;
