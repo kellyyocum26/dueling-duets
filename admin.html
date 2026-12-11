@@ -7,20 +7,19 @@
 <meta name="description" content="Dueling Duets brings songwriters, artists, DJs and brands together: run song contests, sell song rights in a private Writers Room, and fill your events.">
 <meta name="theme-color" content="#120D0B">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://duelingduets.com/login">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://duelingduets.com/admin/login">
+<link rel="icon" type="image/svg+xml" href="/admin-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/admin-favicon-32.png">
+<link rel="apple-touch-icon" href="/admin-apple-touch-icon.png">
+<link rel="manifest" href="/admin/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dueling Duets">
-<meta name="application-name" content="Dueling Duets">
+<meta name="apple-mobile-web-app-title" content="DD Admin">
+<meta name="application-name" content="Dueling Duets Admin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dueling Duets">
-<meta property="og:url" content="https://duelingduets.com/login">
+<meta property="og:url" content="https://duelingduets.com/admin/login">
 <meta property="og:title" content="Dueling Duets · Every song deserves a stage">
 <meta property="og:description" content="Run song contests, sell song rights in a private Writers Room, and fill your events. Get early access.">
 <meta property="og:image" content="https://duelingduets.com/og-home.jpg">
@@ -47,7 +46,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 <template id="dc-template">
 <div style="font-family: Inter, sans-serif; color: #F3EDE2; background: #120D0B; min-height: 100vh; display: flex; flex-wrap: wrap;">
 <aside style="flex: 1 1 240px; max-width: 100%; padding: 24px 16px; border-right: 1px solid #241B18; display: flex; flex-direction: column; gap: 6px; background: #150F0D;">
-<a href="/login" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F3EDE2; padding: 0 14px 20px;"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg><span style="font: 600 19px/1 Inter, sans-serif; letter-spacing: -0.035em;">dueling<span style="color: #F2C14E;">duets</span></span></a>
+<a href="/admin/login" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F3EDE2; padding: 0 14px 20px;"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg><span style="font: 600 19px/1 Inter, sans-serif; letter-spacing: -0.035em;">dueling<span style="color: #F2C14E;">duets</span></span></a>
 <a href="#" class="nav" style="background: #241A17; color: #F3EDE2;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Approvals<span style="margin-left: auto; min-width: 26px; height: 22px; border-radius: 999px; background: #C62B36; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px;">{{ total }}</span></a>
 <a href="/admin/analytics" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Analytics</a>
 <a href="#" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path></svg>Contests</a>
@@ -107,7 +106,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 </template>
 <script src="/preact.min.umd.js"></script>
 <script src="/runtime.js"></script>
-<script src="/pwa.js" defer></script>
+<script src="/pwa.js" data-sw="/admin/sw.js" data-scope="/admin" data-name="Dueling Duets Admin" defer></script>
 <script>
 class Component extends DCLogic {
   constructor(p) {

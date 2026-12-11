@@ -1,13 +1,9 @@
 /* Dueling Duets service worker: works offline, loads fast, updates itself. */
-const VERSION = '20261211141150';
+const VERSION = '20261211142101';
 const CORE = `dd-core-${VERSION}`;
 const RUNTIME = `dd-runtime-${VERSION}`;
-const PRECACHE = [
-  '/', '/campmaid', '/auditions', '/login', '/admin', '/dashboard', '/admin/analytics', '/offline.html',
-  '/runtime.js', '/preact.min.umd.js', '/site.webmanifest',
-  '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png',
-  '/campmaid-logo-cream.png', '/durango-hero-graded.jpg', '/snowflakes-dim.svg', '/snowflakes-lit.svg'
-];
+const PRECACHE = ["/", "/campmaid", "/auditions", "/runtime.js", "/preact.min.umd.js", "/offline.html", "/site.webmanifest", "/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/campmaid-logo-cream.png", "/durango-hero-graded.jpg", "/snowflakes-dim.svg", "/snowflakes-lit.svg"];
+const SKIP = ["/admin"]; // paths that belong to the other app
 
 self.addEventListener('install', (event) => {
   // Cache each file on its own, so one missing file never blocks the app from installing
@@ -17,7 +13,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CORE && k !== RUNTIME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('dd-') && k !== CORE && k !== RUNTIME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -30,6 +26,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === self.location.origin && SKIP.some((p) => url.pathname === p || url.pathname.startsWith(p + '/'))) return;
 
   // Pages: network first (always fresh), fall back to cache, then the offline page
   if (req.mode === 'navigate') {

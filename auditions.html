@@ -63,7 +63,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 <a href="/auditions" style="color: #F3EDE2; text-decoration: none; font-weight: 600;">Auditions</a>
 <a href="/#events" style="color: #CFC5BA; text-decoration: none;">Events</a>
 </div>
-<a href="/login" style="color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center;">Sign in</a>
+<a href="/admin/login" style="color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center;">Sign in</a>
 </nav>
 </header>
 
@@ -156,7 +156,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px;">
 <div class="card" style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: linear-gradient(120deg, #2A1512, #1C1513 55%, #2A2212);">
 <div style="flex: 1 1 420px; min-width: 0;"><h2 style="margin: 0 0 8px; font: 800 32px/1.1 'Bricolage Grotesque', sans-serif;">Write songs? Find your voice.</h2><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6CCC1;">Post a demo for auditions. Hear singers and bands cover it, shortlist your favourites, and agree the rights, all from your Writers Room.</p></div>
-<a href="/login" class="btn" style="background: #F2C14E; color: #120D0B;">Post a demo</a>
+<a href="/admin/login" class="btn" style="background: #F2C14E; color: #120D0B;">Post a demo</a>
 </div>
 </section>
 
@@ -165,7 +165,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 </template>
 <script src="/preact.min.umd.js"></script>
 <script src="/runtime.js"></script>
-<script src="/pwa.js" defer></script>
+<script src="/pwa.js" data-sw="/sw.js" data-scope="/" data-name="Dueling Duets" defer></script>
 <script>
 class Component extends DCLogic {
   constructor(p) {
@@ -183,6 +183,13 @@ class Component extends DCLogic {
     this.demos.forEach((d, k) => { this.shapes[d.id] = Array.from({ length: 28 }, (_, i) => 25 + Math.round(70 * Math.abs(Math.sin((i + 1) * (k + 2) * 0.37)))); });
   }
   componentWillUnmount() { clearInterval(this.tick); clearInterval(this.sendT); }
+  notify(subject, data) {
+    // Emails kellyy@convurge.com through FormSubmit; only on the live site, never from the design canvas
+    if (!/(^|\.)duelingduets\.com$/.test(location.hostname)) return Promise.resolve('preview');
+    return fetch('https://formsubmit.co/ajax/kellyy@convurge.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', Page: location.href, Sent: new Date().toString() }, data)) })
+      .then((r) => r.json()).then((j) => (j.success === true || j.success === 'true') ? 'sent' : (/activat/i.test(j.message || '') ? 'activation' : 'failed')).catch(() => 'failed');
+  }
   toggle(d) {
     clearInterval(this.tick);
     if (this.state.playing === d.id) { this.setState({ playing: null }); return; }
@@ -216,6 +223,7 @@ class Component extends DCLogic {
       who: s.who, link: s.link, setWho: (e) => this.setState({ who: e.target.value }), setLink: (e) => this.setState({ link: e.target.value }),
       sendBg: ok ? '#C62B36' : '#5A4A44', sendLabel: ok ? 'Send audition and request rights' : 'Add your name and cover link',
       send: () => { if (!ok) return; this.setState({ step: 0 }); clearInterval(this.sendT);
+        this.notify('Dueling Duets Audition Request', { Song: pickD.title, Songwriter: pickD.writer, 'Singer or band': s.who.trim(), 'Cover link': s.link.trim(), 'Rights requested': rightsDefs[s.right][0] });
         this.sendT = setInterval(() => { const n = this.state.step + 1; if (n >= 4) { clearInterval(this.sendT); const a = Object.assign({}, this.state.applied); a[pickD.id] = true;
           this.setState({ step: 4, applied: a, mine: [{ title: pickD.title, stage: 0 }].concat(this.state.mine) }); } else this.setState({ step: n }); }, 800); },
       close: () => { clearInterval(this.sendT); this.setState({ pick: null, step: -1 }); }

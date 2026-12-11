@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My contests · Dueling Duets</title>
+<meta name="description" content="Dueling Duets brings songwriters, artists, DJs and brands together: run song contests, sell song rights in a private Writers Room, and fill your events.">
+<meta name="theme-color" content="#120D0B">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://duelingduets.com/admin/login">
+<link rel="icon" type="image/svg+xml" href="/admin-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/admin-favicon-32.png">
+<link rel="apple-touch-icon" href="/admin-apple-touch-icon.png">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DD Admin">
+<meta name="application-name" content="Dueling Duets Admin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dueling Duets">
+<meta property="og:url" content="https://duelingduets.com/admin/login">
+<meta property="og:title" content="Dueling Duets · Every song deserves a stage">
+<meta property="og:description" content="Run song contests, sell song rights in a private Writers Room, and fill your events. Get early access.">
+<meta property="og:image" content="https://duelingduets.com/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dueling Duets: contests, a private Writers Room for songwriters and artists, and event tools for DJs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dueling Duets · Every song deserves a stage">
+<meta name="twitter:description" content="Run song contests, sell song rights in a private Writers Room, and fill your events. Get early access.">
+<meta name="twitter:image" content="https://duelingduets.com/og-home.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#120D0B}
+*{box-sizing:border-box}
+a{color:#F2C14E}a:hover{color:#FBE3A3}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;color:#CFC5BA;text-decoration:none;font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.card{background:#1C1513;border:1px solid #2E2320;border-radius:20px}
+.in{width:100%;min-height:48px;border-radius:12px;border:1px solid #3A2C27;background:#160F0D;color:#F3EDE2;font:400 15px Inter,sans-serif;padding:0 14px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #3A2C27;font:500 14px Inter,sans-serif;cursor:pointer}
+.lab{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div role="note" style="position:sticky;top:0;z-index:100;background:#F2C14E;color:#120D0B;font:600 14px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:10px 16px">Preview with sample data. Real sign-in and live numbers are being set up.</div>
+<div id="app"></div>
+<template id="dc-template">
+<div style="font-family: Inter, sans-serif; color: #F3EDE2; background: #120D0B; min-height: 100vh; display: flex; flex-wrap: wrap;">
+<aside style="flex: 1 1 240px; max-width: 100%; padding: 24px 16px; border-right: 1px solid #241B18; display: flex; flex-direction: column; gap: 6px; background: #150F0D;">
+<a href="/admin/login" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F3EDE2; padding: 0 14px 20px;"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg><span style="font: 600 19px/1 Inter, sans-serif; letter-spacing: -0.035em;">dueling<span style="color: #F2C14E;">duets</span></span></a>
+<a href="#" class="nav" style="background: #241A17; color: #F3EDE2;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path></svg>My contests</a>
+<a href="#" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Entries<span style="margin-left: auto; min-width: 26px; height: 22px; border-radius: 999px; background: #C62B36; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px;">{{ pendingCount }}</span></a>
+<a href="/admin/analytics" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Analytics</a>
+<a href="#" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Events</a>
+<a href="#" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg>Share &amp; promote</a>
+<a href="#" class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+<div style="margin-top: auto; padding: 16px 14px 0; display: flex; align-items: center; gap: 10px; border-top: 1px solid #241B18;"><span style="width: 36px; height: 36px; border-radius: 50%; background: #0B1E15; border: 1px solid #2A5A3E; display: flex; align-items: center; justify-content: center; overflow: hidden;"><img src="/campmaid-logo-cream.png" alt="" style="width: 30px; height: auto;"></span><span><span style="display: block; font-size: 14px; font-weight: 600;">CampMaid</span><span style="display: block; font-size: 12px; color: #B9AEA3;">Contest creator</span></span></div>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 32px clamp(20px, 3vw, 48px); display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+<div><div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Creator</div><h1 style="margin: 4px 0 0; font: 800 38px/1.1 'Bricolage Grotesque', sans-serif;">My contests</h1></div>
+<span style="padding: 8px 14px; border-radius: 999px; border: 1px dashed #3A2C27; font-size: 13px; color: #B9AEA3;">Sample data</span>
+</div>
+
+<div class="card" style="padding: 22px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; background: linear-gradient(120deg, #0E2418, #1C1513 60%);">
+<span style="width: 72px; height: 72px; flex: none; border-radius: 18px; background: url(/durango-hero-graded.jpg) 70% 50%/cover;" role="img" aria-label="Contest photo"></span>
+<span style="flex: 1 1 260px; min-width: 0;"><span style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><span style="font: 700 22px 'Bricolage Grotesque', sans-serif;">CampMaid Christmas Duet Contest</span><span style="padding: 4px 10px; border-radius: 999px; background: #173A27; color: #8FD1A6; font-size: 12px; font-weight: 700;">Live</span></span><span style="display: block; font-size: 14px; color: #B9AEA3; margin-top: 4px;">duelingduets.com/campmaid · entries close Dec 23 · 6 prize categories</span></span>
+<span style="display: flex; gap: 8px; flex-wrap: wrap;"><a href="https://duelingduets.com/campmaid" class="btn" style="background: #241A17; color: #F3EDE2; border: 1px solid #3A2C27;">View page</a><button type="button" class="btn" onClick="{{ copy }}" style="background: #F2C14E; color: #120D0B;">{{ copyLabel }}</button></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<section class="card" style="flex: 1 1 380px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><h2 style="margin: 0; font: 700 20px 'Bricolage Grotesque', sans-serif;">Entries to approve</h2><span style="font-size: 13px; color: #B9AEA3;">{{ pendingCount }} waiting</span></div>
+<sc-for list="{{ entries }}" as="e" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: #231916;">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #2E2320; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #F2C14E;">{{ e.badge }}</span>
+<span style="flex: 1 1 140px; min-width: 0;"><span style="display: block; font-weight: 600;">{{ e.name }}</span><span style="display: block; font-size: 13px; color: #B9AEA3;">{{ e.meta }}</span></span>
+<sc-if value="{{ e.open }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 6px;"><button type="button" class="btn" onClick="{{ e.reject }}" style="min-height: 40px; padding: 0 12px; background: transparent; color: #F08A7E; border: 1px solid #5A2E2A;">Reject</button><button type="button" class="btn" onClick="{{ e.approve }}" style="min-height: 40px; padding: 0 14px; background: #C62B36; color: #FFFFFF;">Approve</button></span></sc-if>
+<sc-if value="{{ e.closed }}" hint-placeholder-val="{{ false }}"><span style="padding: 6px 12px; border-radius: 999px; background: {{ e.doneBg }}; color: #120D0B; font-size: 12px; font-weight: 700;">{{ e.doneLabel }}</span></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section class="card" style="flex: 1 1 440px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><h2 style="margin: 0; font: 700 20px 'Bricolage Grotesque', sans-serif;">Create a new contest</h2><span style="font-size: 13px; color: #B9AEA3;">Step {{ stepNo }} of 4</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4"><button type="button" onClick="{{ st.go }}" style="border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: {{ st.fg }}; font: 600 12px Inter, sans-serif; display: flex; flex-direction: column; gap: 6px; min-height: 44px;"><span style="height: 5px; border-radius: 5px; background: {{ st.bar }};"></span>{{ st.label }}</button></sc-for>
+</div>
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<label class="lab">Contest name<input class="in" type="text" placeholder="e.g. Summer Sing-Off" value="{{ name }}" onChange="{{ setName }}"></label>
+<div class="lab">The song
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{ songOpts }}" as="o" hint-placeholder-count="2"><button type="button" class="chip" onClick="{{ o.pick }}" style="background: {{ o.bg }}; color: {{ o.fg }};">{{ o.label }}</button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div class="lab">Ways to enter
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{ ways }}" as="w" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ w.toggle }}" aria-pressed="{{ w.pressed }}" style="background: {{ w.bg }}; color: {{ w.fg }};">{{ w.label }}</button></sc-for></div></div>
+<div class="lab">Where people post
+<div style="font-size: 14px; font-weight: 400; color: #CFC5BA;">TikTok, Instagram, Facebook and YouTube links are accepted.</div></div>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;"><label class="lab">Entries open<input class="in" type="date"></label><label class="lab">Entries close<input class="in" type="date"></label></div>
+<label class="lab">Prizes<input class="in" type="text" placeholder="e.g. Gift cards for 3 winners"></label>
+</sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<label class="lab">Your page address<span style="display: flex; align-items: center; gap: 0; border: 1px solid #3A2C27; border-radius: 12px; overflow: hidden;"><span style="padding: 0 12px; min-height: 48px; display: flex; align-items: center; background: #241A17; color: #B9AEA3; font-weight: 400; font-size: 14px;">duelingduets.com/</span><input type="text" value="{{ slug }}" onChange="{{ setSlug }}" style="flex: 1; min-width: 0; min-height: 48px; border: 0; background: #160F0D; color: #F3EDE2; font: 400 15px Inter, sans-serif; padding: 0 12px;"></span></label>
+<div class="lab">Logo and photo
+<div style="display: flex; gap: 10px; flex-wrap: wrap;"><button type="button" class="chip" style="background: #1C1513; color: #E9E3D8;">Upload logo</button><button type="button" class="chip" style="background: #1C1513; color: #E9E3D8;">Upload hero photo</button></div></div>
+</sc-if>
+<sc-if value="{{ sDone }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px; border-radius: 16px; background: #173A27; color: #F3EDE2; display: flex; gap: 12px; align-items: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><strong style="display: block;">Sent for review</strong><span style="font-size: 14px; color: #CFC5BA;">Dueling Duets checks new contests before they go live. You'll get an email when {{ name }} is approved.</span></span></div>
+</sc-if>
+
+<div style="display: flex; justify-content: space-between; gap: 10px;">
+<button type="button" class="btn" onClick="{{ back }}" style="background: #241A17; color: #F3EDE2; border: 1px solid #3A2C27;">Back</button>
+<button type="button" class="btn" onClick="{{ next }}" style="background: #C62B36; color: #FFFFFF;">{{ nextLabel }}</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+</template>
+<script src="/preact.min.umd.js"></script>
+<script src="/runtime.js"></script>
+<script src="/pwa.js" data-sw="/admin/sw.js" data-scope="/admin" data-name="Dueling Duets Admin" defer></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { status: {}, step: 0, name: '', song: 0, ways: [true, true, false, false], slug: '', copied: false };
+    this.entries = [
+      { id: 'a', name: 'The Mistletones', meta: 'Live band · YouTube · 12 min ago', badge: 'YT' },
+      { id: 'b', name: 'Sam & Jo', meta: 'Karaoke duet · TikTok · 40 min ago', badge: 'TT' },
+      { id: 'c', name: 'Holly Jolly Crew', meta: 'Dance video · Instagram · 2 h ago', badge: 'IG' }
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (id, v) => { const st = Object.assign({}, s.status); st[id] = v; this.setState({ status: st }); };
+    const entries = this.entries.map((e) => { const st = s.status[e.id]; return Object.assign({}, e, { open: !st, closed: !!st,
+      doneLabel: st === 'ok' ? 'Approved' : 'Rejected', doneBg: st === 'ok' ? '#8FD1A6' : '#F08A7E',
+      approve: () => set(e.id, 'ok'), reject: () => set(e.id, 'no') }); });
+    const labels = ['Song', 'Entries', 'Dates & prizes', 'Branding'];
+    const steps = labels.map((label, i) => ({ label, go: () => this.setState({ step: i }),
+      bar: i <= s.step ? '#F2C14E' : '#3A2C27', fg: i === s.step ? '#F3EDE2' : '#9C9088' }));
+    const pickOn = (on) => ({ bg: on ? '#F3EDE2' : '#1C1513', fg: on ? '#120D0B' : '#E9E3D8' });
+    const songOpts = ['Pick from the song library', 'Use our own song'].map((label, i) => Object.assign({ label, pick: () => this.setState({ song: i }) }, pickOn(i === s.song)));
+    const ways = ['Karaoke duet', 'Lip-sync', 'Dance video', 'Live band'].map((label, i) => Object.assign({ label, pressed: s.ways[i] ? 'true' : 'false',
+      toggle: () => { const w = s.ways.slice(); w[i] = !w[i]; this.setState({ ways: w }); } }, pickOn(s.ways[i])));
+    const auto = (s.name || 'my-contest').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return {
+      entries, pendingCount: this.entries.filter((e) => !s.status[e.id]).length,
+      steps, stepNo: Math.min(s.step + 1, 4), songOpts, ways,
+      s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, sDone: s.step === 4,
+      name: s.name || 'your contest', setName: (e) => this.setState({ name: e.target.value }),
+      slug: s.slug || auto, setSlug: (e) => this.setState({ slug: e.target.value }),
+      back: () => this.setState({ step: Math.max(0, s.step - 1) }),
+      next: () => this.setState({ step: s.step >= 4 ? 0 : s.step + 1 }),
+      nextLabel: s.step === 3 ? 'Send for review' : (s.step === 4 ? 'Start another' : 'Next'),
+      copy: () => { try { navigator.clipboard.writeText('https://duelingduets.com/campmaid').catch(() => {}); } catch (e) {} this.setState({ copied: true }); },
+      copyLabel: s.copied ? 'Link copied' : 'Copy link'
+    };
+  }
+}
+mountDC(Component, {});
+</script>
+</body>
+</html>

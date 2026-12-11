@@ -1,11 +1,100 @@
 {
   "cleanUrls": true,
   "headers": [
-    { "source": "/sw.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/" } ] },
-    { "source": "/site.webmanifest", "headers": [ { "key": "Content-Type", "value": "application/manifest+json" } ] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/admin/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/admin"
+        }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/admin/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/(admin|admin/.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/login",
+      "destination": "/admin/login",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/admin/dashboard",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/campmaid/", "destination": "/campmaid.html" },
-    { "source": "/admin/analytics", "destination": "/analytics" }
+    {
+      "source": "/campmaid/",
+      "destination": "/campmaid.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/admin-login"
+    },
+    {
+      "source": "/admin/dashboard",
+      "destination": "/admin-dashboard"
+    },
+    {
+      "source": "/admin/analytics",
+      "destination": "/admin-analytics"
+    },
+    {
+      "source": "/admin/sw.js",
+      "destination": "/admin-sw.js"
+    },
+    {
+      "source": "/admin/manifest.webmanifest",
+      "destination": "/admin.webmanifest"
+    }
   ]
 }

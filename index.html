@@ -66,7 +66,7 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 <a href="/auditions" style="color: #CFC5BA; text-decoration: none;">Auditions</a>
 <a href="#events" style="color: #CFC5BA; text-decoration: none;">Events</a>
 </div>
-<a href="/login" style="color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center;">Sign in</a>
+<a href="/admin/login" style="color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center;">Sign in</a>
 <a href="#join" class="btn" style="background: #C62B36; color: #FFFFFF;">Get early access</a>
 </nav>
 </header>
@@ -244,12 +244,19 @@ a{color:#F2C14E}a:hover{color:#FBE3A3}
 </template>
 <script src="/preact.min.umd.js"></script>
 <script src="/runtime.js"></script>
-<script src="/pwa.js" defer></script>
+<script src="/pwa.js" data-sw="/sw.js" data-scope="/" data-name="Dueling Duets" defer></script>
 <script>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { role: 0, email: '', joined: false, asked: [false, false, false], socials: [true, true, false, false], pushed: false };
+  }
+  notify(subject, data) {
+    // Emails kellyy@convurge.com through FormSubmit; only on the live site, never from the design canvas
+    if (!/(^|\.)duelingduets\.com$/.test(location.hostname)) return Promise.resolve('preview');
+    return fetch('https://formsubmit.co/ajax/kellyy@convurge.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', Page: location.href, Sent: new Date().toString() }, data)) })
+      .then((r) => r.json()).then((j) => (j.success === true || j.success === 'true') ? 'sent' : (/activat/i.test(j.message || '') ? 'activation' : 'failed')).catch(() => 'failed');
   }
   renderVals() {
     const s = this.state;
@@ -280,7 +287,7 @@ class Component extends DCLogic {
       pushLabel: s.pushed ? 'Sent to DJs and scheduled on ' + s.socials.filter(Boolean).length + ' socials' : 'Push to DJs and promote',
       email: s.email, setEmail: (e) => this.setState({ email: e.target.value }),
       joinLabel: okEmail ? 'Join the early access list' : 'Enter your email to join',
-      join: () => { if (okEmail) this.setState({ joined: true }); },
+      join: () => { if (!okEmail) return; this.setState({ joined: true }); this.notify('Dueling Duets Early Access', { Email: s.email.trim(), 'I am a': d.label }); },
       joined: s.joined, notJoined: !s.joined
     };
   }

@@ -1,8 +1,11 @@
 /* Registers the service worker, shows an install button, and refreshes when a new version is live. */
 (function () {
+  var me = document.currentScript || {};
+  var cfg = (me.dataset) || {};
+  var SW = cfg.sw || '/sw.js', SCOPE = cfg.scope || '/', NAME = cfg.name || 'Dueling Duets', KEY = 'dd-install-dismissed-' + SCOPE;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      navigator.serviceWorker.register(SW, { scope: SCOPE }).then(function (reg) {
         reg.addEventListener('updatefound', function () {
           var w = reg.installing;
           if (!w) return;
@@ -26,15 +29,15 @@
     var t = document.createElement('span'); t.textContent = text; el.appendChild(t);
     if (action) { var b = document.createElement('button'); b.type = 'button'; b.textContent = action; b.style.cssText = btnCss; b.onclick = function () { el.remove(); onAction(); }; el.appendChild(b); }
     var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss'); x.textContent = '×'; x.style.cssText = xCss;
-    x.onclick = function () { el.remove(); try { localStorage.setItem('dd-install-dismissed', String(Date.now())); } catch (e) {} };
+    x.onclick = function () { el.remove(); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
     el.appendChild(x); document.body.appendChild(el);
   }
-  function dismissedRecently() { try { var v = +localStorage.getItem('dd-install-dismissed'); return v && Date.now() - v < 7 * 864e5; } catch (e) { return false; } }
+  function dismissedRecently() { try { var v = +localStorage.getItem(KEY); return v && Date.now() - v < 7 * 864e5; } catch (e) { return false; } }
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferred = e;
     if (!standalone && !dismissedRecently()) setTimeout(function () {
-      toast('Get the Dueling Duets app', 'Install', function () { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; }); });
+      toast('Get the ' + NAME + ' app', 'Install', function () { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; }); });
     }, 2500);
   });
   window.addEventListener('appinstalled', function () { var el = document.getElementById('dd-toast'); if (el) el.remove(); });

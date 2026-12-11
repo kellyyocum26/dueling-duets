@@ -54,28 +54,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Sign in",
-      "url": "/login",
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Approvals",
-      "url": "/admin",
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Analytics",
-      "url": "/admin/analytics",
+      "name": "Early access",
+      "url": "/#join",
       "icons": [
         {
           "src": "/icon-192.png",

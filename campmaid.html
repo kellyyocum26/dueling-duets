@@ -229,12 +229,12 @@ section,footer{position:relative;z-index:1}
 </template>
 <script src="/preact.min.umd.js"></script>
 <script src="/runtime.js"></script>
-<script src="/pwa.js" defer></script>
+<script src="/pwa.js" data-sw="/sw.js" data-scope="/" data-name="Dueling Duets" defer></script>
 <script>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { load: 0, loading: true, way: 0, name: '', url: '', agree: false, sub: -1, votes: 1, voted: false, copied: false };
+    this.state = { load: 0, loading: true, way: 0, name: '', url: '', agree: false, sub: -1, votes: 1, voted: false, copied: false, mail: null };
   }
   componentDidMount() { this.runLoader(); }
   componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); }
@@ -246,6 +246,13 @@ class Component extends DCLogic {
       const n = this.state.load + 1;
       if (n > 5) { clearInterval(this.t1); this.setState({ loading: false }); } else this.setState({ load: n });
     }, 520);
+  }
+  notify(subject, data) {
+    // Emails kellyy@convurge.com through FormSubmit; only on the live site, never from the design canvas
+    if (!/(^|\.)duelingduets\.com$/.test(location.hostname)) return Promise.resolve('preview');
+    return fetch('https://formsubmit.co/ajax/kellyy@convurge.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', Page: location.href, Sent: new Date().toString() }, data)) })
+      .then((r) => r.json()).then((j) => (j.success === true || j.success === 'true') ? 'sent' : (/activat/i.test(j.message || '') ? 'activation' : 'failed')).catch(() => 'failed');
   }
   steps(labels, at) {
     return labels.map((label, i) => ({ label, mark: i < at ? '✓' : (i === at ? '•' : ''), color: i < at ? '#8FD1A6' : (i === at ? '#F2C14E' : '#5F7A68') }));
@@ -272,12 +279,16 @@ class Component extends DCLogic {
       pick: () => this.setState({ way: i }) }));
     const [platform, platformColor] = this.platformOf(s.url.trim());
     const ok = s.name.trim() && platform !== 'Not supported' && platform !== 'Paste a link' && s.agree;
-    const subLabels = ['Checking your link', 'Platform: ' + platform, 'Looking for #DuelingDuets #InDurangoForChristmas', 'Sending for approval', 'Entry received. We will email you when it is live.'];
+    const finalLabel = s.mail === 'failed' ? 'We could not send it just now. Please try again.' : 'Entry received. We will email you when it is live.';
+    const subLabels = ['Checking your link', 'Platform: ' + platform, 'Looking for #DuelingDuets #InDurangoForChristmas', 'Sending for approval', finalLabel];
     const submit = () => {
-      if (!ok || s.sub >= 0) return;
-      this.setState({ sub: 0 });
+      if (!ok || (s.sub >= 0 && s.mail !== 'failed')) return;
+      this.setState({ sub: 0, mail: null });
+      this.notify('Dueling Duets CampMaid Submission', { Contest: 'CampMaid Christmas Duet Contest', 'Performer or band': s.name.trim(), Category: ways[s.way].title,
+        'Post link': s.url.trim(), Platform: platform, 'Permission to share': s.agree ? 'Yes' : 'No' }).then((m) => this.setState({ mail: m }));
       clearInterval(this.t2);
-      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 5) clearInterval(this.t2); this.setState({ sub: n }); }, 650);
+      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 4 && this.state.mail === null) { this.setState({ sub: 3 }); return; }
+        if (n >= 5) clearInterval(this.t2); this.setState({ sub: n }); }, 650);
     };
     const pct = Math.round(Math.min(s.load, 5) / 5 * 100);
     return {
@@ -288,9 +299,11 @@ class Component extends DCLogic {
       setUrl: (e) => this.setState({ url: e.target.value }),
       toggleAgree: () => this.setState({ agree: !s.agree }),
       submit, showStatus: s.sub >= 0, subSteps: this.steps(subLabels, s.sub),
-      submitBg: ok ? '#C62B36' : '#5F7A68',
-      submitLabel: s.sub >= 5 ? 'Submitted' : (s.sub >= 0 ? 'Submitting…' : (ok ? 'Submit for approval' : 'Fill in all fields to submit')),
-      copyTags: () => { try { navigator.clipboard.writeText('#DuelingDuets #InDurangoForChristmas'); } catch (e) {} this.setState({ copied: true }); },
+      submitBg: ok ? (s.sub >= 5 && s.mail !== 'failed' ? '#2F6B47' : '#C62B36') : '#5F7A68',
+      submitLabel: s.sub >= 5 ? (s.mail === 'failed' ? 'Try again' : 'Submitted') : (s.sub >= 0 ? 'Submitting…' : (ok ? 'Submit for approval' : 'Fill in all fields to submit')),
+      copyTags: () => { const t = '#DuelingDuets #InDurangoForChristmas';
+        const fallback = () => { try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } catch (e) {} };
+        try { navigator.clipboard.writeText(t).catch(fallback); } catch (e) { fallback(); } this.setState({ copied: true }); },
       copyLabel: s.copied ? 'Copied' : 'Copy',
       votes: s.votes, voteLabel: s.voted ? 'Voted' : 'Vote',
       voteBg: s.voted ? '#8FD1A6' : '#C62B36', voteFg: s.voted ? '#0B1E15' : '#FFFFFF', voteAnim: s.voted ? 'pop .4s ease' : 'none',
