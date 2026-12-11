@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dueling Duets · CampMaid Christmas Karaoke Contest</title>
-<meta name="description" content="The CampMaid Christmas Duet Contest. Sing it karaoke, lip-sync it, dance it, or play it with your band. Post it, send us the link, and let likes and shares do the voting.">
-<meta name="theme-color" content="#0B1E15">
-<link rel="canonical" href="https://duelingduets.com/campmaid">
+<title>Dueling Duets · Contests, songs and events in one place</title>
+<meta name="description" content="Dueling Duets brings songwriters, artists, DJs and brands together: run song contests, sell song rights in a private Writers Room, and fill your events.">
+<meta name="theme-color" content="#120D0B">
+<link rel="canonical" href="https://duelingduets.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -14,211 +14,223 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dueling Duets">
-<meta property="og:url" content="https://duelingduets.com/campmaid">
-<meta property="og:title" content="CampMaid Christmas Duet Contest · Dueling Duets">
-<meta property="og:description" content="Sing it karaoke, lip-sync it, dance it, or play it with your band. Post it, send us the link, win CampMaid gear. Entries close Dec 23.">
-<meta property="og:image" content="https://duelingduets.com/og-image.jpg">
+<meta property="og:url" content="https://duelingduets.com/">
+<meta property="og:title" content="Dueling Duets · Every song deserves a stage">
+<meta property="og:description" content="Run song contests, sell song rights in a private Writers Room, and fill your events. Get early access.">
+<meta property="og:image" content="https://duelingduets.com/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CampMaid Christmas Duet Contest: sing it, lip-sync it, dance it or play it with your band. Enter by Dec 23 at duelingduets.com/campmaid">
+<meta property="og:image:alt" content="Dueling Duets: contests, a private Writers Room for songwriters and artists, and event tools for DJs.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CampMaid Christmas Duet Contest · Dueling Duets">
-<meta name="twitter:description" content="Sing it karaoke, lip-sync it, dance it, or play it with your band. Entries close Dec 23.">
-<meta name="twitter:image" content="https://duelingduets.com/og-image.jpg">
+<meta name="twitter:title" content="Dueling Duets · Every song deserves a stage">
+<meta name="twitter:description" content="Run song contests, sell song rights in a private Writers Room, and fill your events. Get early access.">
+<meta name="twitter:image" content="https://duelingduets.com/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-body{margin:0;background:#0B1E15}
-a{color:#F2C14E}a:hover{color:#FBE3A3}
+body{margin:0;background:#120D0B}
 *{box-sizing:border-box}
-.dd{--mx:70%;--my:28%;--px:0;--py:0}
-section,footer{position:relative;z-index:1}
-.tx{position:fixed;inset:0;pointer-events:none;z-index:0}
-.plaid{background-image:url(/snowflakes-dim.svg);background-size:240px 240px;opacity:.13;transform:translate(calc(var(--px) * 14px),calc(var(--py) * 10px));transition:transform .5s ease-out}
-.lit{background-image:url(/snowflakes-lit.svg);background-size:240px 240px;opacity:.9;transform:translate(calc(var(--px) * 14px),calc(var(--py) * 10px));transition:transform .5s ease-out;-webkit-mask-image:radial-gradient(circle 230px at var(--mx) var(--my),#000,transparent 75%);mask-image:radial-gradient(circle 230px at var(--mx) var(--my),#000,transparent 75%)}
-.glow{background:radial-gradient(520px circle at var(--mx) var(--my),rgba(242,193,78,.14),rgba(198,43,54,.06) 40%,transparent 70%)}
-.snow{background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.55),transparent),radial-gradient(1.5px 1.5px at 120px 80px,rgba(255,255,255,.4),transparent),radial-gradient(2.5px 2.5px at 200px 160px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 60px 220px,rgba(255,255,255,.35),transparent);background-size:240px 260px;animation:fall 18s linear infinite;transform:translate(calc(var(--px) * -18px),calc(var(--py) * -12px));transition:transform .4s ease-out}
-.snow2{background-size:380px 400px;animation-duration:28s;opacity:.6;transform:translate(calc(var(--px) * -8px),calc(var(--py) * -6px))}
-@keyframes fall{from{background-position:0 0}to{background-position:40px 260px}}
-@media (prefers-reduced-motion:reduce){.snow{animation:none}}
-@keyframes snow{0%{transform:translateY(-20px)}100%{transform:translateY(520px)}}
-@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+a{color:#F2C14E}a:hover{color:#FBE3A3}
+@keyframes wv{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.wv line{transform-box:fill-box;transform-origin:center;animation:wv 1.1s ease-in-out infinite}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes glow{0%,100%{opacity:.55}50%{opacity:.95}}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-.bulb{animation:tw 1.6s ease-in-out infinite}
-@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-.wv line{transform-box:fill-box;transform-origin:center;animation:wv .9s ease-in-out infinite}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-.fl{animation:snow linear infinite}
-.eq i{display:block;width:4px;height:18px;border-radius:2px;background:#F2C14E;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
 .rise{animation:rise .6s ease both}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,background .15s}
+@media (prefers-reduced-motion:reduce){.wv line,.rise{animation:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.card{background:#102A1E;border:1px solid #1F4430;border-radius:22px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2A5A3E;background:#102A1E;color:#E9E3D8;font:500 14px Inter,sans-serif;cursor:pointer}
+.card{background:#1C1513;border:1px solid #2E2320;border-radius:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3A2C27;background:#1C1513;color:#E9E3D8;font:500 14px Inter,sans-serif;cursor:pointer}
+.in{width:100%;min-height:50px;border-radius:14px;border:1px solid #3A2C27;background:#160F0D;color:#F3EDE2;font:400 16px Inter,sans-serif;padding:0 16px}
+.tick{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;color:#D6CCC1}
 @media (max-width:640px){nav>div{order:3;flex:1 1 100%!important}nav>a.btn{display:none!important}}
-.in{width:100%;min-height:50px;border-radius:14px;border:1px solid #2A5A3E;background:#0D2419;color:#F3EDE2;font:400 16px Inter,sans-serif;padding:0 16px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="dc-template">
-<div class="dd" ref="{{ setRoot }}" onMouseMove="{{ move }}" style="font-family: Inter, sans-serif; color: #F3EDE2; background: #0B1E15; min-height: 100vh; position: relative; overflow: hidden;">
-<div class="tx plaid" aria-hidden="true"></div><div class="tx glow" aria-hidden="true"></div><div class="tx lit" aria-hidden="true"></div><div class="tx snow" aria-hidden="true"></div><div class="tx snow snow2" aria-hidden="true"></div>
+<div style="font-family: Inter, sans-serif; color: #F3EDE2; background: #120D0B; min-height: 100vh; overflow: hidden; position: relative;">
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; top: -200px; height: 900px; background: radial-gradient(600px 420px at 28% 30%, rgba(198,43,54,.22), transparent 70%), radial-gradient(600px 420px at 72% 30%, rgba(242,193,78,.16), transparent 70%); pointer-events: none;"></div>
 
-<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; z-index: 50; background: #0B1E15; display: flex; align-items: center; justify-content: center; padding: 24px;">
-<div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center;">
-<div style="position: relative; width: 96px; height: 96px;">
-<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="position: absolute; inset: 0; animation: spin 2.4s linear infinite;"><circle cx="48" cy="48" r="44" fill="none" stroke="#1F4430" stroke-width="4"></circle><path d="M48 4a44 44 0 0 1 44 44" fill="none" stroke="#F2C14E" stroke-width="4" stroke-linecap="round"></path></svg>
-<span style="position: absolute; inset: 22px; display: flex;"><svg width="52" height="52" viewBox="0 0 120 120" aria-hidden="true" class="wv"><g style="stroke-width: 7; stroke-linecap: round;"><line x1="12" y1="54" x2="12" y2="66" style="stroke: #C62B36; animation-delay: -0.54s;"></line><line x1="22" y1="47" x2="22" y2="73" style="stroke: #C62B36; animation-delay: -0.42s;"></line><line x1="32" y1="40" x2="32" y2="80" style="stroke: #C62B36; animation-delay: -0.30s;"></line><line x1="42" y1="30" x2="42" y2="90" style="stroke: #C62B36; animation-delay: -0.18s;"></line><line x1="52" y1="18" x2="52" y2="102" style="stroke: #C62B36; animation-delay: -0.06s;"></line><line x1="68" y1="18" x2="68" y2="102" style="stroke: #F2C14E; animation-delay: -0.06s;"></line><line x1="78" y1="30" x2="78" y2="90" style="stroke: #F2C14E; animation-delay: -0.18s;"></line><line x1="88" y1="40" x2="88" y2="80" style="stroke: #F2C14E; animation-delay: -0.30s;"></line><line x1="98" y1="47" x2="98" y2="73" style="stroke: #F2C14E; animation-delay: -0.42s;"></line><line x1="108" y1="54" x2="108" y2="66" style="stroke: #F2C14E; animation-delay: -0.54s;"></line></g></svg></span>
-</div>
-<img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 34px; width: auto; display: block;"><div><span style="font: 600 30px/1 Inter, sans-serif; letter-spacing: -0.035em; color: #F3EDE2;">dueling<span style="color: #F2C14E;">duets</span></span></div>
-<div style="width: 100%; height: 6px; border-radius: 6px; background: #163323; overflow: hidden;"><div style="height: 100%; border-radius: 6px; background: #F2C14E; transition: width .45s ease; width: {{ loadPct }};"></div></div>
-<div style="width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left;">
-<sc-for list="{{ loadSteps }}" as="s" hint-placeholder-count="5">
-<div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: {{ s.color }}; transition: color .3s;">
-<span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ s.color }}; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none;">{{ s.mark }}</span>
-<span>{{ s.label }}</span>
-</div>
-</sc-for>
-</div>
-</div>
-</div>
-</sc-if>
-
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,30,21,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #163323;">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(18,13,11,.85); backdrop-filter: blur(12px); border-bottom: 1px solid #241B18;">
 <nav style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;">
-<a href="#top" aria-label="CampMaid Dueling Duets, home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F3EDE2;"><img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 30px; width: auto; display: block;"><span aria-hidden="true" style="width: 1px; height: 26px; background: #2A5A3E;"></span><span style="display: flex; align-items: center; gap: 8px;"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><g style="stroke-width: 6; stroke-linecap: round;"><line x1="12" y1="54" x2="12" y2="66" style="stroke: #C62B36;"></line><line x1="22" y1="47" x2="22" y2="73" style="stroke: #C62B36;"></line><line x1="32" y1="40" x2="32" y2="80" style="stroke: #C62B36;"></line><line x1="42" y1="30" x2="42" y2="90" style="stroke: #C62B36;"></line><line x1="52" y1="18" x2="52" y2="102" style="stroke: #C62B36;"></line><line x1="68" y1="18" x2="68" y2="102" style="stroke: #F2C14E;"></line><line x1="78" y1="30" x2="78" y2="90" style="stroke: #F2C14E;"></line><line x1="88" y1="40" x2="88" y2="80" style="stroke: #F2C14E;"></line><line x1="98" y1="47" x2="98" y2="73" style="stroke: #F2C14E;"></line><line x1="108" y1="54" x2="108" y2="66" style="stroke: #F2C14E;"></line></g></svg><span style="font: 600 19px/1 Inter, sans-serif; letter-spacing: -0.035em; color: #F3EDE2;">dueling<span style="color: #F2C14E;">duets</span></span></span></a>
+<a href="#top" aria-label="Dueling Duets, home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F3EDE2;"><svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg><span style="font: 600 21px/1 Inter, sans-serif; letter-spacing: -0.035em;">dueling<span style="color: #F2C14E;">duets</span></span></a>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 22px; flex: 1; font-size: 15px;">
-<a href="#how" style="color: #C9C2B6; text-decoration: none;">How it works</a>
-<a href="#vote" style="color: #C9C2B6; text-decoration: none;">Watch &amp; vote</a>
-<a href="#prizes" style="color: #C9C2B6; text-decoration: none;">Prizes</a>
+<a href="#contests" style="color: #CFC5BA; text-decoration: none;">Contests</a>
+<a href="#writers" style="color: #CFC5BA; text-decoration: none;">Writers Room</a>
+<a href="#library" style="color: #CFC5BA; text-decoration: none;">Song library</a>
+<a href="#events" style="color: #CFC5BA; text-decoration: none;">Events</a>
 </div>
-<a href="#enter" class="btn" style="background: #C62B36; color: #FFFFFF;">Enter the contest</a>
+<a href="#join" class="btn" style="background: #C62B36; color: #FFFFFF;">Get early access</a>
 </nav>
-<svg viewBox="0 0 1440 18" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 18px;"><path d="M0 6 Q20 14 40 7 T80 7 T120 7 T160 7 T200 7 T240 7 T280 7 T320 7 T360 7 T400 7 T440 7 T480 7 T520 7 T560 7 T600 7 T640 7 T680 7 T720 7 T760 7 T800 7 T840 7 T880 7 T920 7 T960 7 T1000 7 T1040 7 T1080 7 T1120 7 T1160 7 T1200 7 T1240 7 T1280 7 T1320 7 T1360 7 T1400 7 T1440 7" fill="none" stroke="#2A5A3E" stroke-width="1.5"></path><circle class="bulb" cx="20" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="60" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="100" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.7s;"></circle><circle class="bulb" cx="140" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="180" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="220" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.2s;"></circle><circle class="bulb" cx="260" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="300" cy="13" r="4" fill="#F2C14E" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="340" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="380" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.1s;"></circle><circle class="bulb" cx="420" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.5s;"></circle><circle class="bulb" cx="460" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.9s;"></circle><circle class="bulb" cx="500" cy="9" r="4" fill="#E5484D" style="animation-delay: -1.2s;"></circle><circle class="bulb" cx="540" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="580" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="620" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.7s;"></circle><circle class="bulb" cx="660" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="700" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="740" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.3s;"></circle><circle class="bulb" cx="780" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="820" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="860" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="900" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.1s;"></circle><circle class="bulb" cx="940" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.5s;"></circle><circle class="bulb" cx="980" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.9s;"></circle><circle class="bulb" cx="1020" cy="13" r="4" fill="#F2C14E" style="animation-delay: -1.2s;"></circle><circle class="bulb" cx="1060" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="1100" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="1140" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.8s;"></circle><circle class="bulb" cx="1180" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="1220" cy="9" r="4" fill="#E5484D" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="1260" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.3s;"></circle><circle class="bulb" cx="1300" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="1340" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="1380" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="1420" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.1s;"></circle></svg>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
-<div class="rise" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
-<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #14311F; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #F2C14E;"><img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 18px; width: auto; display: block;"><span aria-hidden="true">×</span>Moonlit Mischief</div>
-<h1 style="margin: 0; font: 800 clamp(40px, 6vw, 72px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;"><img src="/campmaid-logo-cream.png" alt="CampMaid" style="display: block; height: 0.8em; width: auto; margin-bottom: 0.18em;">Christmas <span style="color: #E5484D;">Duet</span> Contest</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9C2B6; max-width: 520px;">Sing it karaoke, lip-sync it, dance it, or play it with your band. Post it, send us the link, and let likes and shares do the voting.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px;">
-<a href="#enter" class="btn" style="background: #C62B36; color: #FFFFFF;">Enter the contest
+<section id="top" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+<div class="rise" style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<div style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #241A17; border: 1px solid #3A2C27; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #F2C14E;">Contests · Songs · Events</div>
+<h1 style="margin: 0; font: 800 clamp(44px, 6.4vw, 80px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.025em;">Every song deserves a <span style="color: #E5484D;">stage</span>.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D0C6BB; max-width: 560px;">Dueling Duets brings songwriters, artists, DJs and brands together. Run a sing-along contest, sell song rights in a private Writers Room, and fill your events, all in one place.</p>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 14px; font-weight: 600; color: #B9AEA3;">I'm a…</div>
+<div role="group" aria-label="Choose who you are" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="background: {{ r.bg }}; color: {{ r.fg }}; border-color: {{ r.border }};">{{ r.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+<a href="{{ roleHref }}" class="btn" style="background: #C62B36; color: #FFFFFF;">{{ roleCta }}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a href="#vote" class="btn" style="background: #14311F; color: #F3EDE2; border: 1px solid #2A5A3E;">Watch &amp; vote</a>
+<a href="/campmaid" class="btn" style="background: #1C1513; color: #F3EDE2; border: 1px solid #3A2C27;">See a live contest</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; max-width: 540px;">
-<div><div style="font: 800 28px 'Bricolage Grotesque', sans-serif;">4</div><div style="font-size: 13px; color: #A9B8AC;">ways to enter</div></div>
-<div><div style="font: 800 28px 'Bricolage Grotesque', sans-serif;">6</div><div style="font-size: 13px; color: #A9B8AC;">prize categories</div></div>
-<div><div style="font: 800 28px 'Bricolage Grotesque', sans-serif;">Dec 23</div><div style="font-size: 13px; color: #A9B8AC;">entries close</div></div>
-</div>
+<div style="font-size: 14px; color: #B9AEA3; min-height: 21px;">{{ roleLine }}</div>
 </div>
 
-<div class="rise" style="flex: 1 1 460px; min-width: 0; position: relative; animation-delay: .15s;">
-<div style="position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 1 / 1; background: #0F1C2A;">
-<img src="/durango-hero-graded.jpg" alt="A couple throwing snowballs on a snowy, lit-up Main Avenue in Durango at night, with a golden retriever and a snowman by a Moonlit Mischief sign" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%;"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgba(11,30,21,.85), rgba(11,30,21,0)); pointer-events: none;"></div>
-<a href="https://youtu.be/7I_zF-UJVrE" style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: rgba(11,30,21,.78); backdrop-filter: blur(10px); text-decoration: none; color: #F3EDE2;">
-<span style="width: 48px; height: 48px; border-radius: 50%; background: #C62B36; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></span>
-<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 12px; color: #A9B8AC; text-transform: uppercase; letter-spacing: .08em;">The song</span><span style="display: block; font-weight: 600; font-size: 16px;">In Durango for Christmas · Moonlit Mischief</span></span>
-<span class="eq" aria-hidden="true" style="display: flex; gap: 3px; align-items: flex-end; height: 18px;"><i style="animation-delay: 0s;"></i><i style="animation-delay: .2s;"></i><i style="animation-delay: .4s;"></i><i style="animation-delay: .1s;"></i></span>
-</a>
+<div class="rise" style="flex: 1 1 440px; min-width: 0; position: relative; animation-delay: .15s;">
+<div style="position: relative; border-radius: 28px; background: linear-gradient(160deg, #241815, #160F0D); border: 1px solid #2E2320; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-height: 480px;">
+<div style="display: flex; justify-content: center; padding: 8px 0 4px;"><svg width="220" height="150" viewBox="0 0 120 120" class="wv" aria-hidden="true"><g style="stroke-width: 7; stroke-linecap: round;"><line x1="12" y1="54" x2="12" y2="66" style="stroke: #E5484D; animation-delay: -0.54s;"></line><line x1="22" y1="47" x2="22" y2="73" style="stroke: #E5484D; animation-delay: -0.42s;"></line><line x1="32" y1="40" x2="32" y2="80" style="stroke: #E5484D; animation-delay: -0.30s;"></line><line x1="42" y1="30" x2="42" y2="90" style="stroke: #E5484D; animation-delay: -0.18s;"></line><line x1="52" y1="18" x2="52" y2="102" style="stroke: #E5484D; animation-delay: -0.06s;"></line><line x1="68" y1="18" x2="68" y2="102" style="stroke: #F2C14E; animation-delay: -0.06s;"></line><line x1="78" y1="30" x2="78" y2="90" style="stroke: #F2C14E; animation-delay: -0.18s;"></line><line x1="88" y1="40" x2="88" y2="80" style="stroke: #F2C14E; animation-delay: -0.30s;"></line><line x1="98" y1="47" x2="98" y2="73" style="stroke: #F2C14E; animation-delay: -0.42s;"></line><line x1="108" y1="54" x2="108" y2="66" style="stroke: #F2C14E; animation-delay: -0.54s;"></line></g></svg></div>
+<div class="card" style="padding: 16px; display: flex; align-items: center; gap: 14px; background: #221916;">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #C62B36; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"></path></svg></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9AEA3;">Contest live</span><span style="display: block; font-weight: 600;">CampMaid Christmas Duet Contest</span></span>
+<span style="font-size: 13px; font-weight: 600; color: #8FD1A6;">Entries open</span>
+</div>
+<div class="card" style="padding: 16px; display: flex; align-items: center; gap: 14px; background: #221916;">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #F2C14E; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#120D0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9AEA3;">Writers Room</span><span style="display: block; font-weight: 600;">New song · rights available</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" aria-label="Private" role="img"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+</div>
+<div class="card" style="padding: 16px; display: flex; align-items: center; gap: 14px; background: #221916;">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #2E2320; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3EDE2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9AEA3;">Event</span><span style="display: block; font-weight: 600;">Karaoke Friday · sent to DJs</span></span>
+<span style="font-size: 13px; font-weight: 600; color: #F2C14E;">Promoting</span>
+</div>
 </div>
 </div>
 </section>
 
-<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 28px;">
-<div style="display: flex; flex-direction: column; gap: 8px;"><div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Pick your way in</div><h2 style="margin: 0; font: 800 40px/1.1 'Bricolage Grotesque', sans-serif;">Four ways to enter</h2></div>
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 56px;">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-<sc-for list="{{ ways }}" as="w" hint-placeholder-count="4">
-<button type="button" onClick="{{ w.pick }}" class="card" style="text-align: left; padding: 24px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; color: #F3EDE2; font-family: Inter, sans-serif; border-color: {{ w.border }}; transition: border-color .2s, transform .2s;">
-<span style="width: 52px; height: 52px; border-radius: 16px; background: #173A27; display: flex; align-items: center; justify-content: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.icon }}"></path></svg></span>
-<span style="font: 700 20px 'Bricolage Grotesque', sans-serif;">{{ w.title }}</span>
-<span style="font-size: 15px; line-height: 1.5; color: #C9C2B6;">{{ w.text }}</span>
-<span style="font-size: 14px; font-weight: 600; color: {{ w.border }};">{{ w.cta }}</span>
-</button>
-</sc-for>
-</div>
-
-<div class="card" style="padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-<div style="display: flex; gap: 16px;"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #C62B36; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700;">1</span><div><div style="font-weight: 600; font-size: 17px; margin-bottom: 6px;">Post your video</div><div style="font-size: 15px; line-height: 1.5; color: #C9C2B6;">On TikTok, Instagram, Facebook or YouTube.</div></div></div>
-<div style="display: flex; gap: 16px;"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #C62B36; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700;">2</span><div><div style="font-weight: 600; font-size: 17px; margin-bottom: 6px;">Send us the link</div><div style="font-size: 15px; line-height: 1.5; color: #C9C2B6; margin-bottom: 10px;">Include both hashtags in your post:</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="chip" onClick="{{ copyTags }}">#DuelingDuets #InDurangoForChristmas<span style="color: #F2C14E; font-weight: 600;">{{ copyLabel }}</span></button></div></div></div>
-<div style="display: flex; gap: 16px;"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #C62B36; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700;">3</span><div><div style="font-weight: 600; font-size: 17px; margin-bottom: 6px;">Get the votes in</div><div style="font-size: 15px; line-height: 1.5; color: #C9C2B6;">Once approved, share your entry page. Likes and shares count as votes.</div></div></div>
+<a href="#contests" class="card" style="padding: 24px; text-decoration: none; color: #F3EDE2; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 700; color: #E5484D;">01</span><span style="font: 700 21px 'Bricolage Grotesque', sans-serif;">Run a contest</span><span style="font-size: 15px; line-height: 1.5; color: #CFC5BA;">For brands, venues and bands. Pick a song, set prizes, let fans enter and vote.</span></a>
+<a href="#writers" class="card" style="padding: 24px; text-decoration: none; color: #F3EDE2; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 700; color: #F2C14E;">02</span><span style="font: 700 21px 'Bricolage Grotesque', sans-serif;">Sell your songs</span><span style="font-size: 15px; line-height: 1.5; color: #CFC5BA;">For songwriters. Share privately in the Writers Room; artists buy the rights.</span></a>
+<a href="#library" class="card" style="padding: 24px; text-decoration: none; color: #F3EDE2; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 700; color: #E5484D;">03</span><span style="font: 700 21px 'Bricolage Grotesque', sans-serif;">Put a song in play</span><span style="font-size: 15px; line-height: 1.5; color: #CFC5BA;">Offer your song to contest campaigns, so every entry spreads it further.</span></a>
+<a href="#events" class="card" style="padding: 24px; text-decoration: none; color: #F3EDE2; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 700; color: #F2C14E;">04</span><span style="font: 700 21px 'Bricolage Grotesque', sans-serif;">Fill your event</span><span style="font-size: 15px; line-height: 1.5; color: #CFC5BA;">Create the night, send it to karaoke DJs, promote it on your socials.</span></a>
 </div>
 </section>
 
-<section id="enter" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 40px;">
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Submit your entry</div>
-<h2 style="margin: 0; font: 800 40px/1.1 'Bricolage Grotesque', sans-serif;">Already posted? Send us the link.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C2B6;">We check every entry before it goes public, usually within 24 hours. You'll get a page of your own to share.</p>
+<section id="contests" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E5484D;">Contests</div>
+<h2 style="margin: 0; font: 800 44px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;">Launch a song contest your fans will actually enter.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #CFC5BA;">Choose a song, set the ways to enter and the prizes, and get your own branded contest page. Fans post on TikTok, Instagram, Facebook or YouTube and send you the link.</p>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Karaoke duets, lip-syncs, dance videos or live bands</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>You approve every entry before it goes public</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Likes, shares and votes decide the winners</div>
 </div>
-<div class="card" style="flex: 1 1 520px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 18px;">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">Performer or band name<input class="in" type="text" placeholder="e.g. The Mistletones" value="{{ name }}" onChange="{{ setName }}"></label>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">Category
-<div style="display: flex; flex-wrap: wrap; gap: 8px;">
-<sc-for list="{{ ways }}" as="w" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ w.pick }}" style="background: {{ w.chipBg }}; color: {{ w.chipFg }}; border-color: {{ w.border }};">{{ w.short }}</button></sc-for>
-</div></div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">Link to your post
-<span style="position: relative; display: block;"><input class="in" type="url" placeholder="https://www.tiktok.com/@you/video/…" value="{{ url }}" onChange="{{ setUrl }}" style="padding-right: 130px;"><span style="position: absolute; right: 10px; top: 10px; padding: 6px 10px; border-radius: 999px; background: #173A27; font-size: 12px; font-weight: 600; color: {{ platformColor }};">{{ platform }}</span></span></label>
-<label style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #C9C2B6; min-height: 44px; cursor: pointer;"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="width: 22px; height: 22px; accent-color: #F2C14E;">I have permission to share this performance publicly.</label>
-<button type="button" class="btn" onClick="{{ submit }}" style="background: {{ submitBg }}; color: #FFFFFF; justify-content: center;">{{ submitLabel }}</button>
-<sc-if value="{{ showStatus }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 16px; background: #0D2419; border: 1px solid #1F4430; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
-<sc-for list="{{ subSteps }}" as="s" hint-placeholder-count="5">
-<div class="rise" style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: {{ s.color }};"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ s.color }}; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none;">{{ s.mark }}</span><span>{{ s.label }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a href="#join" class="btn" style="background: #C62B36; color: #FFFFFF;">Start a contest</a><a href="/campmaid" class="btn" style="background: #1C1513; color: #F3EDE2; border: 1px solid #3A2C27;">See CampMaid's contest</a></div>
+</div>
+<a href="/campmaid" style="flex: 1 1 440px; min-width: 0; display: block; text-decoration: none; color: #F3EDE2; border-radius: 26px; overflow: hidden; border: 1px solid #2E2320; position: relative; aspect-ratio: 4 / 3; background: #0B1E15;">
+<img src="/durango-hero-graded.jpg" alt="The CampMaid Christmas Duet Contest: a snowy Main Avenue in Durango with a Moonlit Mischief sign" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%;">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,30,21,.92), rgba(11,30,21,0) 60%);"></span>
+<span style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px;">
+<img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 26px; width: auto; align-self: flex-start;">
+<span style="font: 800 30px/1.05 'Bricolage Grotesque', sans-serif;">Christmas <span style="color: #E5484D;">Duet</span> Contest</span>
+<span style="font-size: 14px; color: #D8D2C6;">Live now · duelingduets.com/campmaid</span>
+</span>
+</a>
+</section>
+
+<section id="writers" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center;">
+<div class="card" style="flex: 1 1 440px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #1A1311;">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #F2C14E;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Writers Room · private</div>
+<sc-for list="{{ songs }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; background: #231916; border: 1px solid #2E2320;">
+<span style="width: 46px; height: 46px; flex: none; border-radius: 50%; background: #2E2320; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#F2C14E"></path></svg></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-weight: 600;">{{ s.title }}</span><span style="display: block; font-size: 13px; color: #B9AEA3;">{{ s.meta }}</span></span>
+<button type="button" class="btn" onClick="{{ s.request }}" style="min-height: 40px; padding: 0 14px; font-size: 13px; background: {{ s.bg }}; color: {{ s.fg }};">{{ s.label }}</button>
+</div>
 </sc-for>
+<div style="font-size: 13px; color: #9C9088;">Previews only: full tracks unlock when rights are agreed.</div>
 </div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Writers Room</div>
+<h2 style="margin: 0; font: 800 44px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;">A private room where songs meet artists.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #CFC5BA;">Songwriters upload to a secured Writers Room that only invited artists can enter. Artists listen, shortlist, and make an offer to buy the rights. You stay in control of who hears what.</p>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Secure uploads with preview-only playback</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Set your terms: exclusive rights or use licences</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Artists request and purchase rights in one place</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a href="#join" class="btn" style="background: #F2C14E; color: #120D0B;">Submit a song</a><a href="#join" class="btn" style="background: #1C1513; color: #F3EDE2; border: 1px solid #3A2C27;">I'm an artist</a></div>
+</div>
+</section>
+
+<section id="library" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px;">
+<div class="card" style="padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; background: linear-gradient(120deg, #2A1512, #1C1513 55%, #2A2212);">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E5484D;">Contest song library</div>
+<h2 style="margin: 0; font: 800 40px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;">Put your song in play.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6CCC1;">Writers can make a song available to Dueling Duets contest campaigns. Brands and venues pick it for their contest, and every duet, dance and lip-sync sends your song further.</p>
+<div><a href="#join" class="btn" style="background: #C62B36; color: #FFFFFF;">Offer a song to contests</a></div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<div style="padding: 18px; border-radius: 18px; background: rgba(18,13,11,.6); border: 1px solid #3A2C27;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif;">Writer</div><div style="font-size: 14px; color: #CFC5BA; margin-top: 4px;">lists a song for contests</div></div>
+<div style="padding: 18px; border-radius: 18px; background: rgba(18,13,11,.6); border: 1px solid #3A2C27;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif;">Brand</div><div style="font-size: 14px; color: #CFC5BA; margin-top: 4px;">picks it for a campaign</div></div>
+<div style="padding: 18px; border-radius: 18px; background: rgba(18,13,11,.6); border: 1px solid #3A2C27;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif;">Fans</div><div style="font-size: 14px; color: #CFC5BA; margin-top: 4px;">perform it and share it</div></div>
+<div style="padding: 18px; border-radius: 18px; background: rgba(18,13,11,.6); border: 1px solid #F2C14E;"><div style="font: 800 22px 'Bricolage Grotesque', sans-serif; color: #F2C14E;">Reach</div><div style="font-size: 14px; color: #CFC5BA; margin-top: 4px;">your song gets heard</div></div>
+</div>
+</div>
+</section>
+
+<section id="events" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Events</div>
+<h2 style="margin: 0; font: 800 44px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;">Create the night. Fill the room.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #CFC5BA;">Set up your event in minutes, send it straight to karaoke DJs and hosts, and promote it on the social accounts you connect.</p>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Create an event with date, venue and theme</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Push it to karaoke DJs and hosts</div>
+<div class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M5 12l5 5 9-10"></path></svg>Connect your socials and promote it in one go</div>
+</div>
+<div><a href="#join" class="btn" style="background: #C62B36; color: #FFFFFF;">Create an event</a></div>
+</div>
+<div class="card" style="flex: 1 1 440px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #1A1311;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><div><div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9AEA3;">New event</div><div style="font: 700 22px 'Bricolage Grotesque', sans-serif;">Karaoke Friday</div></div><span style="padding: 6px 12px; border-radius: 999px; background: #2A2212; color: #F2C14E; font-size: 13px; font-weight: 600;">Draft</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px;">
+<div style="padding: 12px; border-radius: 14px; background: #231916;"><div style="color: #B9AEA3; font-size: 12px;">When</div>[DATE · TIME]</div>
+<div style="padding: 12px; border-radius: 14px; background: #231916;"><div style="color: #B9AEA3; font-size: 12px;">Where</div>[VENUE]</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="font-size: 14px; font-weight: 600;">Promote on</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{ socials }}" as="c" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ c.toggle }}" aria-pressed="{{ c.pressed }}" style="background: {{ c.bg }}; color: {{ c.fg }}; border-color: {{ c.border }};">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<button type="button" class="btn" onClick="{{ pushEvent }}" style="background: {{ pushBg }}; color: {{ pushFg }};">{{ pushLabel }}</button>
+</div>
+</section>
+
+<section id="join" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 88px;">
+<div class="card" style="padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #C62B36; border-color: #C62B36; color: #FFFFFF;">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+<h2 style="margin: 0; font: 800 44px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em;">Get early access.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55;">Dueling Duets is opening up now. Tell us who you are and we'll get you set up first.</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+<sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">Email<input class="in" type="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="background: #FFFFFF; color: #120D0B; border-color: #FFFFFF;"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="background: {{ r.joinBg }}; color: {{ r.joinFg }}; border-color: #120D0B;">{{ r.label }}</button></sc-for>
+</div>
+<button type="button" class="btn" onClick="{{ join }}" style="background: #120D0B; color: #FFFFFF;">{{ joinLabel }}</button>
+</sc-if>
+<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px; border-radius: 18px; background: #120D0B; color: #F3EDE2; display: flex; align-items: center; gap: 14px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><strong style="display: block; font-size: 17px;">You're on the list.</strong><span style="font-size: 14px; color: #CFC5BA;">We'll email {{ email }} when your {{ roleWord }} tools are ready.</span></span></div>
 </sc-if>
 </div>
-</section>
-
-<section id="vote" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px;">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
-<div style="display: flex; flex-direction: column; gap: 8px;"><div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Performance gallery</div><h2 style="margin: 0; font: 800 40px/1.1 'Bricolage Grotesque', sans-serif;">Watch &amp; vote</h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip" style="background: #F3EDE2; color: #0B1E15; border-color: #F3EDE2;">All</span><span class="chip">Karaoke duet</span><span class="chip">Lip-sync</span><span class="chip">Dance</span><span class="chip">Live band</span></div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
-<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
-<div style="aspect-ratio: 16 / 10; background: #173A27; position: relative; display: flex; align-items: center; justify-content: center;">
-<div data-picture-slot style="position: absolute; inset: 0; background: #173A27; display: flex; align-items: center; justify-content: center; color: #A9B8AC; font-size: 14px;"></div>
-<span style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(11,30,21,.8); font-size: 12px; font-weight: 600;">Karaoke duet</span>
-<a href="#vote" aria-label="Watch Mischief's performance" style="position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C62B36; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></a>
-</div>
-<div style="padding: 18px; display: flex; align-items: center; gap: 12px;">
-<div style="flex: 1; min-width: 0;"><div style="font: 700 20px 'Bricolage Grotesque', sans-serif;">Mischief</div><div style="font-size: 14px; color: #A9B8AC;">{{ votes }} votes</div></div>
-<button type="button" class="btn" onClick="{{ vote }}" style="background: {{ voteBg }}; color: {{ voteFg }}; padding: 0 18px; animation: {{ voteAnim }};">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"></path></svg>{{ voteLabel }}</button>
-<button type="button" class="btn" aria-label="Share Mischief's entry" style="background: #14311F; color: #F3EDE2; padding: 0 14px; border: 1px solid #2A5A3E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg></button>
-</div>
-</div>
-<a href="#enter" class="card" style="border-style: dashed; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #C9C2B6; text-align: center; padding: 24px;">
-<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-<span style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #F3EDE2;">Your duet goes here</span><span style="font-size: 14px;">Enter and start collecting votes</span></a>
 </div>
 </section>
 
-<section id="prizes" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px;">
-<div class="card" style="padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #C62B36; border-color: #C62B36; color: #FFFFFF;">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
-<div style="font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;">Many chances to win</div>
-<h2 style="margin: 0; font: 800 44px/1.05 'Bricolage Grotesque', sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px;">Win <img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 42px; width: auto; display: block;"> gear.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55;">Six categories, judged on performance and on your votes.</p>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px;">
-<span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Favorites</span><span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Funniest</span><span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Best Performance</span><span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Best Vocals</span><span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Best Dancing</span><span class="chip" style="background: #0B1E15; color: #F3EDE2; border-color: #0B1E15;">Most Votes</span>
-</div>
-</div>
-</section>
-
-<footer style="border-top: 1px solid #163323;"><div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: 14px; color: #A9B8AC;">
-<span style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;"><img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 24px; width: auto; display: block; opacity: .9;"><span>Christmas pilot · Powered by My Village · My DJ</span></span>
-<span style="display: flex; gap: 20px;"><button type="button" onClick="{{ replay }}" style="background: none; border: 0; color: #C9C2B6; font: 500 14px Inter, sans-serif; cursor: pointer; min-height: 44px;">Replay loader</button><a href="#top" style="color: #C9C2B6; display: inline-flex; align-items: center; min-height: 44px;">Organizer sign-in</a></span>
+<footer style="border-top: 1px solid #241B18;"><div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: 14px; color: #B9AEA3;">
+<span style="display: flex; align-items: center; gap: 10px;"><svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M12 54v12M22 47v26M32 40v40M42 30v60M52 18v84" stroke="#E5484D"></path><path d="M68 18v84M78 30v60M88 40v40M98 47v26M108 54v12" stroke="#F2C14E"></path></g></svg>© Dueling Duets</span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px;"><a href="#contests" style="color: #CFC5BA;">Contests</a><a href="#writers" style="color: #CFC5BA;">Writers Room</a><a href="#events" style="color: #CFC5BA;">Events</a><a href="/campmaid" style="color: #CFC5BA;">CampMaid contest</a></span>
 </div></footer>
 </div>
 </template>
@@ -228,78 +240,39 @@ section,footer{position:relative;z-index:1}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { load: 0, loading: true, way: 0, name: '', url: '', agree: false, sub: -1, votes: 1, voted: false, copied: false };
-  }
-  componentDidMount() { this.runLoader(); }
-  componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); }
-  runLoader() {
-    if (this.props.showLoader === false) { this.setState({ loading: false }); return; }
-    clearInterval(this.t1);
-    this.setState({ load: 0, loading: true });
-    this.t1 = setInterval(() => {
-      const n = this.state.load + 1;
-      if (n > 5) { clearInterval(this.t1); this.setState({ loading: false }); } else this.setState({ load: n });
-    }, 520);
-  }
-  steps(labels, at) {
-    return labels.map((label, i) => ({ label, mark: i < at ? '✓' : (i === at ? '•' : ''), color: i < at ? '#8FD1A6' : (i === at ? '#F2C14E' : '#5F7A68') }));
-  }
-  platformOf(u) {
-    if (!u) return ['Paste a link', '#A9B8AC'];
-    if (/tiktok\.com/.test(u)) return ['TikTok', '#8FD1A6'];
-    if (/instagram\.com/.test(u)) return ['Instagram', '#8FD1A6'];
-    if (/facebook\.com|fb\.watch/.test(u)) return ['Facebook', '#8FD1A6'];
-    if (/youtube\.com|youtu\.be/.test(u)) return ['YouTube', '#8FD1A6'];
-    return ['Not supported', '#F08A7E'];
+    this.state = { role: 0, email: '', joined: false, asked: [false, false, false], socials: [true, true, false, false], pushed: false };
   }
   renderVals() {
     const s = this.state;
     const defs = [
-      { title: 'Karaoke duet', short: 'Karaoke duet', text: 'Grab a partner and sing it together, his part and hers.', icon: 'M9 3a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM4 10a5 5 0 0 0 10 0M9 15v5M18 8v8M15 11h6' },
-      { title: 'Lip-sync', short: 'Lip-sync', text: 'Mouth every word to the original track. Commit to the drama.', icon: 'M3 12c3-4 6-5 9-3 3-2 6-1 9 3-3 4-6 5-9 5s-6-1-9-5zM3 12h18' },
-      { title: 'Dance video', short: 'Dance', text: 'Two-step, line dance or freestyle. Just dance to the song.', icon: 'M8 3l2 7-4 4 1 7M10 10l5 1 3 4M14 11l1 10M12 3a1 1 0 1 0 0 0' },
-      { title: 'Live band', short: 'Live band', text: 'Record yourself singing it with your own live band.', icon: 'M14 3l6 6M17 6l-8 8M9 14a3 3 0 1 0-4 4 3 3 0 0 0 4-4zM9 14l3 3' }
+      { label: 'Brand or venue', word: 'contest', cta: 'Start a contest', href: '#contests', line: 'Launch a branded song contest, like CampMaid did.' },
+      { label: 'Songwriter', word: 'Writers Room', cta: 'Submit a song', href: '#writers', line: 'Share songs privately and sell the rights to artists.' },
+      { label: 'Artist', word: 'Writers Room', cta: 'Find songs', href: '#writers', line: 'Hear new songs first and buy the rights you want.' },
+      { label: 'DJ or host', word: 'events', cta: 'Create an event', href: '#events', line: 'Create events, get booked and promote your nights.' }
     ];
-    const ways = defs.map((d, i) => ({ ...d,
-      border: i === s.way ? '#F2C14E' : '#2A5A3E', chipBg: i === s.way ? '#C62B36' : '#102A1E', chipFg: i === s.way ? '#FFFFFF' : '#E9E3D8',
-      cta: i === s.way ? 'Selected' : 'Choose this',
-      pick: () => this.setState({ way: i }) }));
-    const [platform, platformColor] = this.platformOf(s.url.trim());
-    const ok = s.name.trim() && platform !== 'Not supported' && platform !== 'Paste a link' && s.agree;
-    const subLabels = ['Checking your link', 'Platform: ' + platform, 'Looking for #DuelingDuets #InDurangoForChristmas', 'Sending for approval', 'Entry received. We will email you when it is live.'];
-    const submit = () => {
-      if (!ok || s.sub >= 0) return;
-      this.setState({ sub: 0 });
-      clearInterval(this.t2);
-      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 5) clearInterval(this.t2); this.setState({ sub: n }); }, 650);
-    };
-    const pct = Math.round(Math.min(s.load, 5) / 5 * 100);
+    const roles = defs.map((d, i) => ({ label: d.label, pressed: i === s.role ? 'true' : 'false',
+      bg: i === s.role ? '#F3EDE2' : '#1C1513', fg: i === s.role ? '#120D0B' : '#E9E3D8', border: i === s.role ? '#F3EDE2' : '#3A2C27',
+      joinBg: i === s.role ? '#120D0B' : 'transparent', joinFg: '#FFFFFF',
+      pick: () => this.setState({ role: i }) }));
+    const songDefs = [['Snowed In With You', 'Pop duet · 3:12'], ['Last Call in Durango', 'Country · 3:40'], ['Two Hearts, One Mic', 'Soul · 2:58']];
+    const songs = songDefs.map(([title, meta], i) => ({ title, meta, label: s.asked[i] ? 'Requested' : 'Request rights',
+      bg: s.asked[i] ? '#8FD1A6' : '#F2C14E', fg: '#120D0B',
+      request: () => { const a = s.asked.slice(); a[i] = true; this.setState({ asked: a }); } }));
+    const socials = ['Instagram', 'Facebook', 'TikTok', 'X'].map((label, i) => ({ label, pressed: s.socials[i] ? 'true' : 'false',
+      bg: s.socials[i] ? '#F2C14E' : '#1C1513', fg: s.socials[i] ? '#120D0B' : '#E9E3D8', border: s.socials[i] ? '#F2C14E' : '#3A2C27',
+      toggle: () => { const a = s.socials.slice(); a[i] = !a[i]; this.setState({ socials: a, pushed: false }); } }));
+    const okEmail = /.+@.+\..+/.test(s.email.trim());
+    const d = defs[s.role];
     return {
-      loading: s.loading, loadPct: pct + '%',
-      loadSteps: this.steps(['Tuning the guitars', 'Lighting the campfire', 'Loading the song', 'Fetching the latest entries', 'Counting the votes'], s.load),
-      ways, name: s.name, url: s.url, agree: s.agree, platform, platformColor,
-      setName: (e) => this.setState({ name: e.target.value }),
-      setUrl: (e) => this.setState({ url: e.target.value }),
-      toggleAgree: () => this.setState({ agree: !s.agree }),
-      submit, showStatus: s.sub >= 0, subSteps: this.steps(subLabels, s.sub),
-      submitBg: ok ? '#C62B36' : '#5F7A68',
-      submitLabel: s.sub >= 5 ? 'Submitted' : (s.sub >= 0 ? 'Submitting…' : (ok ? 'Submit for approval' : 'Fill in all fields to submit')),
-      copyTags: () => { try { navigator.clipboard.writeText('#DuelingDuets #InDurangoForChristmas'); } catch (e) {} this.setState({ copied: true }); },
-      copyLabel: s.copied ? 'Copied' : 'Copy',
-      votes: s.votes, voteLabel: s.voted ? 'Voted' : 'Vote',
-      voteBg: s.voted ? '#8FD1A6' : '#C62B36', voteFg: s.voted ? '#0B1E15' : '#FFFFFF', voteAnim: s.voted ? 'pop .4s ease' : 'none',
-      vote: () => { if (!s.voted) this.setState({ voted: true, votes: s.votes + 1 }); },
-      setRoot: (el) => { this.root = el; },
-      move: (e) => {
-        const r = this.root; if (!r) return;
-        const x = e.clientX, y = e.clientY;
-        cancelAnimationFrame(this.raf);
-        this.raf = requestAnimationFrame(() => {
-          r.style.setProperty('--mx', x + 'px'); r.style.setProperty('--my', y + 'px');
-          r.style.setProperty('--px', (x / window.innerWidth - 0.5).toFixed(3)); r.style.setProperty('--py', (y / window.innerHeight - 0.5).toFixed(3));
-        });
-      },
-      replay: () => { window.scrollTo(0, 0); this.runLoader(); }
+      roles, songs, socials,
+      roleCta: d.cta, roleHref: d.href, roleLine: d.line, roleWord: d.word,
+      pushEvent: () => this.setState({ pushed: true }),
+      pushBg: s.pushed ? '#8FD1A6' : '#C62B36', pushFg: s.pushed ? '#120D0B' : '#FFFFFF',
+      pushLabel: s.pushed ? 'Sent to DJs and scheduled on ' + s.socials.filter(Boolean).length + ' socials' : 'Push to DJs and promote',
+      email: s.email, setEmail: (e) => this.setState({ email: e.target.value }),
+      joinLabel: okEmail ? 'Join the early access list' : 'Enter your email to join',
+      join: () => { if (okEmail) this.setState({ joined: true }); },
+      joined: s.joined, notJoined: !s.joined
     };
   }
 }
