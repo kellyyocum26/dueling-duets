@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/campmaid", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/campmaid", "destination": "/index.html" },
+    { "source": "/campmaid/", "destination": "/index.html" },
+    { "source": "/campmaid/:path*", "destination": "/:path*" }
+  ]
+}
