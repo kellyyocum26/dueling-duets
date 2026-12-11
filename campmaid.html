@@ -64,6 +64,12 @@ section,footer{position:relative;z-index:1}
 .card{background:#102A1E;border:1px solid #1F4430;border-radius:22px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2A5A3E;background:#102A1E;color:#E9E3D8;font:500 14px Inter,sans-serif;cursor:pointer}
 @media (max-width:640px){nav>div{order:3;flex:1 1 100%!important}nav>a.btn{display:none!important}}
+.ticker{overflow:hidden;border-top:1px solid #163323;background:#0D2419;font:600 13px Inter,sans-serif;color:#E9E3D8}
+.tk-track{display:inline-flex;gap:40px;white-space:nowrap;padding:8px 0 8px 24px;animation:tk 45s linear infinite}
+.tk-still{animation:none;justify-content:center;width:100%}
+.tk-track b{color:#F2C14E;font-weight:700}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.ticker{overflow-x:auto}}
 .chip.wrap{max-width:100%;height:auto;min-height:44px;padding:14px 18px;border-radius:16px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;line-height:1.45}
 .in{width:100%;min-height:50px;border-radius:14px;border:1px solid #2A5A3E;background:#0D2419;color:#F3EDE2;font:400 16px Inter,sans-serif;padding:0 16px}
 </style>
@@ -105,6 +111,10 @@ section,footer{position:relative;z-index:1}
 </div>
 <a href="#enter" class="btn" style="background: #C62B36; color: #FFFFFF;">Enter the contest</a>
 </nav>
+<div class="ticker" aria-label="Leaderboard">
+<sc-if value="{{ hasLeaders }}"><div class="{{ tkClass }}"><sc-for list="{{ ticker }}" as="l"><span><b>{{ l.rank }}</b> {{ l.performer }} · {{ l.votesLabel }}</span></sc-for></div></sc-if>
+<sc-if value="{{ noLeaders }}"><div style="padding: 8px 24px; text-align: center;"><b style="color: #F2C14E;">Leaderboard</b> · Entries are open. Be the first name up here. Closes Dec 23.</div></sc-if>
+</div>
 <svg viewBox="0 0 1440 18" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 18px;"><path d="M0 6 Q20 14 40 7 T80 7 T120 7 T160 7 T200 7 T240 7 T280 7 T320 7 T360 7 T400 7 T440 7 T480 7 T520 7 T560 7 T600 7 T640 7 T680 7 T720 7 T760 7 T800 7 T840 7 T880 7 T920 7 T960 7 T1000 7 T1040 7 T1080 7 T1120 7 T1160 7 T1200 7 T1240 7 T1280 7 T1320 7 T1360 7 T1400 7 T1440 7" fill="none" stroke="#2A5A3E" stroke-width="1.5"></path><circle class="bulb" cx="20" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="60" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="100" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.7s;"></circle><circle class="bulb" cx="140" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="180" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="220" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.2s;"></circle><circle class="bulb" cx="260" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="300" cy="13" r="4" fill="#F2C14E" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="340" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="380" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.1s;"></circle><circle class="bulb" cx="420" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.5s;"></circle><circle class="bulb" cx="460" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.9s;"></circle><circle class="bulb" cx="500" cy="9" r="4" fill="#E5484D" style="animation-delay: -1.2s;"></circle><circle class="bulb" cx="540" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="580" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="620" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.7s;"></circle><circle class="bulb" cx="660" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="700" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="740" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.3s;"></circle><circle class="bulb" cx="780" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="820" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="860" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="900" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.1s;"></circle><circle class="bulb" cx="940" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.5s;"></circle><circle class="bulb" cx="980" cy="9" r="4" fill="#E5484D" style="animation-delay: -0.9s;"></circle><circle class="bulb" cx="1020" cy="13" r="4" fill="#F2C14E" style="animation-delay: -1.2s;"></circle><circle class="bulb" cx="1060" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.0s;"></circle><circle class="bulb" cx="1100" cy="13" r="4" fill="#E5484D" style="animation-delay: -0.4s;"></circle><circle class="bulb" cx="1140" cy="9" r="4" fill="#F2C14E" style="animation-delay: -0.8s;"></circle><circle class="bulb" cx="1180" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -1.1s;"></circle><circle class="bulb" cx="1220" cy="9" r="4" fill="#E5484D" style="animation-delay: -1.5s;"></circle><circle class="bulb" cx="1260" cy="13" r="4" fill="#F2C14E" style="animation-delay: -0.3s;"></circle><circle class="bulb" cx="1300" cy="9" r="4" fill="#5FBF7F" style="animation-delay: -0.6s;"></circle><circle class="bulb" cx="1340" cy="13" r="4" fill="#E5484D" style="animation-delay: -1.0s;"></circle><circle class="bulb" cx="1380" cy="9" r="4" fill="#F2C14E" style="animation-delay: -1.4s;"></circle><circle class="bulb" cx="1420" cy="13" r="4" fill="#5FBF7F" style="animation-delay: -0.1s;"></circle></svg>
 </header>
 
@@ -153,23 +163,26 @@ section,footer{position:relative;z-index:1}
 
 <section id="vote" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px;">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
-<div style="display: flex; flex-direction: column; gap: 8px;"><div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Performance gallery</div><h2 style="margin: 0; font: 800 40px/1.1 'Bricolage Grotesque', sans-serif;">Watch &amp; vote</h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip" style="background: #F3EDE2; color: #0B1E15; border-color: #F3EDE2;">All</span><span class="chip">Karaoke duet</span><span class="chip">Lip-sync</span><span class="chip">Dance</span><span class="chip">Live band</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E;">Performance gallery</div><h2 style="margin: 0; font: 800 40px/1.1 'Bricolage Grotesque', sans-serif;">Watch &amp; vote</h2><p style="margin: 0; font-size: 15px; color: #A9B8AC;">One vote per person. Pick your favorite and the category they should win.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{ filters }}" as="f"><button type="button" class="chip" onClick="{{ f.pick }}" style="background: {{ f.bg }}; color: {{ f.fg }}; border-color: {{ f.bd }};">{{ f.label }}</button></sc-for></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
-<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
-<div style="aspect-ratio: 16 / 10; background: #173A27; position: relative; display: flex; align-items: center; justify-content: center;">
-<div data-picture-slot style="position: absolute; inset: 0; background: #173A27; display: flex; align-items: center; justify-content: center; color: #A9B8AC; font-size: 14px;"></div>
-<span style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(11,30,21,.8); font-size: 12px; font-weight: 600;">Karaoke duet</span>
-<a href="#vote" aria-label="Watch Mischief's performance" style="position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C62B36; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></a>
-</div>
+<sc-for list="{{ shown }}" as="e">
+<div class="card" id="{{ e.anchor }}" style="overflow: hidden; display: flex; flex-direction: column; border-color: {{ e.border }};">
+<a href="{{ e.post_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ e.watchLabel }}" style="aspect-ratio: 16 / 10; background: #173A27; position: relative; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #F3EDE2;">
+<sc-if value="{{ e.thumb }}"><img src="{{ e.thumb }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></sc-if>
+<sc-if value="{{ e.noThumb }}"><span style="position: absolute; bottom: 14px; right: 14px; font: 700 15px Inter, sans-serif; color: #A9B8AC;">{{ e.platform }}</span></sc-if>
+<span style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(11,30,21,.85); font-size: 12px; font-weight: 600;">{{ e.category }}</span>
+<span style="position: absolute; right: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: #F2C14E; color: #0B1E15; font-size: 12px; font-weight: 700;">{{ e.rank }}</span>
+<span style="position: relative; width: 56px; height: 56px; border-radius: 50%; background: #C62B36; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></span>
+</a>
 <div style="padding: 18px; display: flex; align-items: center; gap: 12px;">
-<div style="flex: 1; min-width: 0;"><div style="font: 700 20px 'Bricolage Grotesque', sans-serif;">Mischief</div><div style="font-size: 14px; color: #A9B8AC;">{{ votesLabel }}</div></div>
-<button type="button" class="btn" onClick="{{ vote }}" style="background: {{ voteBg }}; color: {{ voteFg }}; padding: 0 18px; animation: {{ voteAnim }};">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"></path></svg>{{ voteLabel }}</button>
-<button type="button" class="btn" aria-label="Share Mischief's entry" style="background: #14311F; color: #F3EDE2; padding: 0 14px; border: 1px solid #2A5A3E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg></button>
+<div style="flex: 1; min-width: 0;"><div style="font: 700 20px 'Bricolage Grotesque', sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ e.performer }}</div><div style="font-size: 14px; color: #A9B8AC;">{{ e.votesLabel }}</div></div>
+<button type="button" class="btn" onClick="{{ e.vote }}" style="background: {{ e.voteBg }}; color: {{ e.voteFg }}; padding: 0 18px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"></path></svg>{{ e.voteLabel }}</button>
+<button type="button" class="btn" onClick="{{ e.share }}" aria-label="{{ e.shareLabel }}" style="background: #14311F; color: #F3EDE2; padding: 0 14px; border: 1px solid #2A5A3E;"><sc-if value="{{ e.shared }}"><span style="font-size: 13px;">Copied</span></sc-if><sc-if value="{{ e.notShared }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg></sc-if></button>
 </div>
 </div>
+</sc-for>
 <a href="#enter" class="card" style="border-style: dashed; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #C9C2B6; text-align: center; padding: 24px;">
 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
 <span style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #F3EDE2;">Your entry goes here</span><span style="font-size: 14px;">Enter and start collecting votes</span></a>
@@ -250,7 +263,7 @@ section,footer{position:relative;z-index:1}
 <li>Entries close <strong style="color: #F3EDE2;">December 23 at 11:59 pm Mountain Time</strong>. Winners are announced on <strong style="color: #F3EDE2;">December 24</strong> on CampMaid's social channels, and we email every winner.</li>
 <li>Your video must be at least 15 seconds of "In Durango for Christmas" and must be your own performance. Keep it family friendly.</li>
 <li>Under 18? A parent or guardian needs to submit the entry for you.</li>
-<li>One vote per person per entry. We remove entries or votes that look automated or fake.</li>
+<li>One vote per person (one email) for the whole contest, for one entry and one category. We remove entries or votes that look automated or fake.</li>
 <li>Prizes are CampMaid gear chosen by CampMaid and ship to US addresses.</li>
 <li>By entering, you agree that CampMaid and Dueling Duets may share your video on their channels.</li>
 </ul>
@@ -267,6 +280,27 @@ section,footer{position:relative;z-index:1}
 <a class="btn" href="https://www.campmaid.com/?utm_source=duelingduets&amp;utm_medium=referral&amp;utm_campaign=christmas-karaoke" style="align-self: flex-start; background: #C62B36; color: #FFFFFF;">Shop all CampMaid gear</a>
 </section>
 
+<sc-if value="{{ voteOpen }}">
+<div role="dialog" aria-modal="true" aria-label="Vote" onClick="{{ backdrop }}" style="position: fixed; inset: 0; z-index: 60; background: rgba(5,12,9,.75); display: flex; align-items: center; justify-content: center; padding: 20px;">
+<div class="card" style="width: 100%; max-width: 460px; padding: 28px; display: flex; flex-direction: column; gap: 16px; background: #102A1E;">
+<sc-if value="{{ voteForm }}">
+<h3 style="margin: 0; font: 800 28px/1.1 'Bricolage Grotesque', sans-serif;">Vote for {{ vPerformer }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9C2B6;">You get one vote in the whole contest. Pick the category they should win.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{ voteCats }}" as="c"><button type="button" class="chip" onClick="{{ c.pick }}" style="background: {{ c.bg }}; color: {{ c.fg }}; border-color: {{ c.bd }};">{{ c.label }}</button></sc-for></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">Your email<input class="in" type="email" placeholder="you@example.com" value="{{ vEmail }}" onChange="{{ setVEmail }}"></label>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #C9C2B6; min-height: 44px; cursor: pointer;"><input type="checkbox" checked="{{ vOptin }}" onChange="{{ toggleOptin }}" style="width: 22px; height: 22px; accent-color: #F2C14E; flex: none;">Send me CampMaid news and holiday deals (optional)</label>
+<sc-if value="{{ vErr }}"><div style="font-size: 14px; color: #F08A7E;">{{ vErr }}</div></sc-if>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;"><button type="button" class="btn" onClick="{{ castVote }}" style="background: {{ vBtnBg }}; color: #FFFFFF; flex: 1; justify-content: center;">{{ vBtnLabel }}</button><button type="button" class="btn" onClick="{{ closeVote }}" style="background: none; color: #C9C2B6; border: 1px solid #2A5A3E;">Cancel</button></div>
+</sc-if>
+<sc-if value="{{ voteDone }}">
+<h3 style="margin: 0; font: 800 28px/1.1 'Bricolage Grotesque', sans-serif;">You voted for {{ vPerformer }}!</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9C2B6;">Your vote went to {{ vPerformer }} for <strong style="color: #F2C14E;">{{ vCat }}</strong>. Now check out the rest of the performances, and tell your friends to vote too.</p>
+<button type="button" class="btn" onClick="{{ closeVote }}" style="background: #C62B36; color: #FFFFFF; justify-content: center;">Watch the other performances</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
 <footer style="border-top: 1px solid #163323;"><div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: 14px; color: #A9B8AC;">
 <span style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;"><img src="/campmaid-logo-cream.png" alt="CampMaid" style="height: 24px; width: auto; display: block; opacity: .9;"><span>Christmas pilot · Powered by My Village · My DJ</span></span>
 <span style="display: flex; gap: 20px;"><a href="#rules" style="color: #C9C2B6; display: inline-flex; align-items: center; min-height: 44px;">Rules</a><a href="https://www.campmaid.com/?utm_source=duelingduets&amp;utm_medium=referral&amp;utm_campaign=christmas-karaoke" style="color: #C9C2B6; display: inline-flex; align-items: center; min-height: 44px;">Shop CampMaid</a></span>
@@ -278,13 +312,42 @@ section,footer{position:relative;z-index:1}
 <script src="/pwa.js" data-sw="/sw.js" data-scope="/" data-name="Dueling Duets" defer></script>
 <script>
 const POST_TEXT = 'I entered the CampMaid Christmas Karaoke Contest! Watch my video and vote for me at duelingduets.com/campmaid #CampMaid #DuelingDuets #InDurangoForChristmas';
+const SB_URL = 'https://pvzbswfgnqstifuijicz.supabase.co';
+const SB_KEY = 'sb_publishable_qiZKRGpQeok809a4jt9kPg_QOgzvSMr'; // publishable key: safe in the page; the database only allows the contest_* functions
+const CONTEST = 'campmaid-xmas-2026';
+const ENTRY_CATS = ['Karaoke duet', 'Lip-sync', 'Dance', 'Live band'];
+const VOTE_CATS = ['Favorites', 'Funniest', 'Best Performance', 'Best Vocals', 'Best Dancing'];
+const SUBMIT_ERRORS = { duplicate: 'That link has already been entered.', closed: 'Entries are closed.', url: 'That link needs to be a TikTok, Instagram, Facebook or YouTube post.', email: 'Please check your email address.', limit: 'You have reached the entry limit.', consent: 'Please tick the permission box.' };
+const VOTE_ERRORS = { already_voted: 'This email has already voted. It is one vote per person for the whole contest.', closed: 'Voting is closed.', email: 'Please check your email address.', limit: 'Too many votes from this connection today.', no_entry: 'That entry is no longer available.', invalid: 'Please pick a category.' };
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { load: 0, loading: true, way: 0, name: '', email: '', url: '', agree: false, sub: -1, votes: 1, voted: false, copied: false, copiedPost: false, mail: null };
+    let voted = null; try { voted = localStorage.getItem('cm-voted'); } catch (e) {}
+    this.state = { load: 0, loading: true, way: 0, name: '', email: '', url: '', agree: false, sub: -1, copied: false, copiedPost: false, mail: null,
+      entries: [], filter: 'All', voted, sharedId: null, vEntry: null, vEmail: '', vCat: '', vOptin: false, vBusy: false, vErr: '', vDone: false };
   }
-  componentDidMount() { this.runLoader(); }
-  componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); }
+  componentDidMount() {
+    this.runLoader();
+    this.loadEntries(true);
+    this.t3 = setInterval(() => this.loadEntries(false), 60000);
+  }
+  componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); clearInterval(this.t3); }
+  rpc(fn, body) {
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then((r) => r.json()).catch(() => null);
+  }
+  loadEntries(first) {
+    return this.rpc('contest_list_entries', { p_contest: CONTEST }).then((rows) => {
+      if (!Array.isArray(rows)) return;
+      this.setState({ entries: rows });
+      if (first) { // a shared link (?entry=id) opens straight to that performance's vote window
+        const id = new URLSearchParams(location.search).get('entry');
+        const hit = id && rows.find((r) => r.id === id);
+        if (hit) this.openVote(hit);
+      }
+    });
+  }
+  openVote(entry) { this.setState({ vEntry: entry, vErr: '', vDone: false, vCat: '' }); }
   runLoader() {
     if (this.props.showLoader === false) { this.setState({ loading: false }); return; }
     clearInterval(this.t1);
@@ -316,8 +379,13 @@ class Component extends DCLogic {
     if (/youtube\.com|youtu\.be/.test(u)) return ['YouTube', '#8FD1A6'];
     return ['Not supported', '#F08A7E'];
   }
+  thumbOf(u) {
+    const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || '');
+    return m ? 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+  }
   renderVals() {
     const s = this.state;
+    const plural = (n) => n + (n === 1 ? ' vote' : ' votes');
     const defs = [
       { title: 'Karaoke duet', short: 'Karaoke duet', text: 'Grab a partner, or the whole family, and sing it together.', icon: 'M9 3a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM4 10a5 5 0 0 0 10 0M9 15v5M18 8v8M15 11h6' },
       { title: 'Lip-sync', short: 'Lip-sync', text: 'Mouth every word to the original track. Commit to the drama.', icon: 'M3 12c3-4 6-5 9-3 3-2 6-1 9 3-3 4-6 5-9 5s-6-1-9-5zM3 12h18' },
@@ -331,37 +399,75 @@ class Component extends DCLogic {
     const [platform, platformColor] = this.platformOf(s.url.trim());
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim());
     const ok = s.name.trim() && emailOk && platform !== 'Not supported' && platform !== 'Paste a link' && s.agree;
-    const finalLabel = s.mail === 'failed' ? 'We could not send it just now. Please try again.' : 'Entry received. We will email you when it is live.';
+    const finalLabel = s.mail === 'sent' ? 'Entry received. We will email you when it is live.' : (SUBMIT_ERRORS[s.mail] || 'We could not send it just now. Please try again.');
     const subLabels = ['Checking your link', 'Platform: ' + platform, 'Looking for #CampMaid #InDurangoForChristmas', 'Sending for approval', finalLabel];
     const submit = () => {
-      if (!ok || (s.sub >= 0 && s.mail !== 'failed')) return;
+      if (!ok || (s.sub >= 0 && (s.mail === null || s.mail === 'sent'))) return;
       this.setState({ sub: 0, mail: null }); this.sentAt = Date.now();
-      this.notify('Dueling Duets CampMaid Submission', { Contest: 'CampMaid Christmas Duet Contest', 'Performer or band': s.name.trim(), Email: s.email.trim(), Category: ways[s.way].title,
-        'Post link': s.url.trim(), Platform: platform, 'Permission to share': s.agree ? 'Yes' : 'No' }).then((m) => this.setState({ mail: m }));
+      const entry = { p_contest: CONTEST, p_performer: s.name.trim(), p_email: s.email.trim(), p_category: ENTRY_CATS[s.way], p_post_url: s.url.trim(), p_consent: s.agree };
+      this.rpc('contest_submit_entry', entry).then((r) => {
+        const good = r && r.ok;
+        this.setState({ mail: good ? 'sent' : ((r && r.error) || 'failed') });
+        if (good) this.notify('Dueling Duets CampMaid Submission', { Contest: 'CampMaid Christmas Duet Contest', 'Performer or band': entry.p_performer, Email: entry.p_email, Category: ways[s.way].title,
+          'Post link': entry.p_post_url, Platform: platform, 'Permission to share': 'Yes', 'Approve it in': 'Supabase > campmaid-poster > contest_entries (set status to approved)' });
+      });
       clearInterval(this.t2);
-      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 4 && this.state.mail === null && Date.now() - this.sentAt < 6000) { this.setState({ sub: 3 }); return; } // the email keeps sending in the background after 6s
+      this.t2 = setInterval(() => { const n = this.state.sub + 1;
+        if (n >= 4 && this.state.mail === null) { if (Date.now() - this.sentAt > 15000) this.setState({ mail: 'failed' }); else { this.setState({ sub: 3 }); return; } }
         if (n >= 5) clearInterval(this.t2); this.setState({ sub: n }); }, 650);
     };
+    const ranked = s.entries.map((e, i) => ({ ...e, votes: Number(e.votes) || 0, place: i + 1 }));
+    const shown = ranked.filter((e) => s.filter === 'All' || e.category === s.filter).map((e) => {
+      const thumb = this.thumbOf(e.post_url), mine = s.voted === e.id;
+      return { ...e, anchor: 'entry-' + e.id, thumb, noThumb: !thumb, rank: '#' + e.place, votesLabel: plural(e.votes),
+        border: mine ? '#F2C14E' : '#1F4430', watchLabel: 'Watch ' + e.performer + ' on ' + e.platform,
+        voteLabel: mine ? 'Voted' : 'Vote', voteBg: mine ? '#8FD1A6' : '#C62B36', voteFg: mine ? '#0B1E15' : '#FFFFFF',
+        vote: () => { if (!mine) this.openVote(e); },
+        shareLabel: 'Share ' + e.performer + "'s entry", shared: s.sharedId === e.id, notShared: s.sharedId !== e.id,
+        share: () => { const url = location.origin + location.pathname + '?entry=' + e.id;
+          if (navigator.share) navigator.share({ title: 'Vote for ' + e.performer, text: 'Vote for ' + e.performer + ' in the CampMaid Christmas Karaoke Contest!', url }).catch(() => {});
+          else { this.copyText(url); this.setState({ sharedId: e.id }); } } };
+    });
+    const filters = ['All'].concat(ENTRY_CATS).map((f) => ({ label: f, bg: s.filter === f ? '#F3EDE2' : '#102A1E', fg: s.filter === f ? '#0B1E15' : '#E9E3D8', bd: s.filter === f ? '#F3EDE2' : '#2A5A3E', pick: () => this.setState({ filter: f }) }));
+    const top = ranked.slice(0, 10).map((e) => ({ rank: '#' + e.place, performer: e.performer, votesLabel: plural(e.votes) }));
+    const vEmailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.vEmail.trim());
+    const castVote = () => {
+      if (s.vBusy) return;
+      if (!s.vCat) { this.setState({ vErr: 'Pick the category they should win.' }); return; }
+      if (!vEmailOk) { this.setState({ vErr: 'Please enter a valid email.' }); return; }
+      this.setState({ vBusy: true, vErr: '' });
+      this.rpc('contest_cast_vote', { p_contest: CONTEST, p_entry: s.vEntry.id, p_email: s.vEmail.trim(), p_category: s.vCat, p_optin: s.vOptin }).then((r) => {
+        if (r && r.ok) { try { localStorage.setItem('cm-voted', s.vEntry.id); } catch (e) {} this.setState({ vBusy: false, vDone: true, voted: s.vEntry.id }); this.loadEntries(false); }
+        else this.setState({ vBusy: false, vErr: VOTE_ERRORS[r && r.error] || 'We could not record your vote just now. Please try again.' });
+      });
+    };
+    const closeVote = () => { const done = s.vDone; this.setState({ vEntry: null, vDone: false });
+      if (done) { const el = document.getElementById('vote'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } };
     const pct = Math.round(Math.min(s.load, 5) / 5 * 100);
     return {
       loading: s.loading, loadPct: pct + '%',
       loadSteps: this.steps(['Tuning the guitars', 'Lighting the campfire', 'Loading the song', 'Fetching the latest entries', 'Counting the votes'], s.load),
-      ways, name: s.name, url: s.url, agree: s.agree, platform, platformColor,
+      ways, name: s.name, email: s.email, url: s.url, agree: s.agree, platform, platformColor,
       setName: (e) => this.setState({ name: e.target.value }),
       setEmail: (e) => this.setState({ email: e.target.value }),
       setUrl: (e) => this.setState({ url: e.target.value }),
       toggleAgree: () => this.setState({ agree: !s.agree }),
       submit, showStatus: s.sub >= 0, subSteps: this.steps(subLabels, s.sub),
-      submitBg: ok ? (s.sub >= 5 && s.mail !== 'failed' ? '#2F6B47' : '#C62B36') : '#5F7A68',
-      submitLabel: s.sub >= 5 ? (s.mail === 'failed' ? 'Try again' : 'Submitted') : (s.sub >= 0 ? 'Submitting…' : (ok ? 'Submit for approval' : 'Fill in all fields to submit')),
+      submitBg: ok ? (s.sub >= 5 && s.mail === 'sent' ? '#2F6B47' : '#C62B36') : '#5F7A68',
+      submitLabel: s.sub >= 5 ? (s.mail === 'sent' ? 'Submitted' : 'Try again') : (s.sub >= 0 ? 'Submitting…' : (ok ? 'Submit for approval' : 'Fill in all fields to submit')),
       copyTags: () => { this.copyText('#CampMaid #DuelingDuets #InDurangoForChristmas'); this.setState({ copied: true }); },
       postText: POST_TEXT,
       copyPost: () => { this.copyText(POST_TEXT); this.setState({ copiedPost: true }); },
       copyPostLabel: s.copiedPost ? 'Copied' : 'Copy',
       copyLabel: s.copied ? 'Copied' : 'Copy',
-      votes: s.votes, votesLabel: s.votes + (s.votes === 1 ? ' vote' : ' votes'), voteLabel: s.voted ? 'Voted' : 'Vote',
-      voteBg: s.voted ? '#8FD1A6' : '#C62B36', voteFg: s.voted ? '#0B1E15' : '#FFFFFF', voteAnim: s.voted ? 'pop .4s ease' : 'none',
-      vote: () => { if (!s.voted) this.setState({ voted: true, votes: s.votes + 1 }); },
+      shown, filters, hasLeaders: top.length > 0, noLeaders: top.length === 0, ticker: top.length >= 3 ? top.concat(top) : top, tkClass: top.length >= 3 ? 'tk-track' : 'tk-track tk-still',
+      voteOpen: !!s.vEntry, voteForm: !!s.vEntry && !s.vDone, voteDone: !!s.vEntry && s.vDone,
+      vPerformer: s.vEntry ? s.vEntry.performer : '', vCat: s.vCat, vEmail: s.vEmail, vOptin: s.vOptin, vErr: s.vErr,
+      voteCats: VOTE_CATS.map((c) => ({ label: c, bg: s.vCat === c ? '#C62B36' : '#0D2419', fg: s.vCat === c ? '#FFFFFF' : '#E9E3D8', bd: s.vCat === c ? '#C62B36' : '#2A5A3E', pick: () => this.setState({ vCat: c, vErr: '' }) })),
+      setVEmail: (e) => this.setState({ vEmail: e.target.value }),
+      toggleOptin: () => this.setState({ vOptin: !s.vOptin }),
+      castVote, closeVote, vBtnLabel: s.vBusy ? 'Voting…' : 'Cast my vote', vBtnBg: s.vBusy ? '#5F7A68' : '#C62B36',
+      backdrop: (e) => { if (e.target === e.currentTarget && !s.vBusy) closeVote(); },
       setRoot: (el) => { this.root = el; },
       move: (e) => {
         const r = this.root; if (!r) return;
