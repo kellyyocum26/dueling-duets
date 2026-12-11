@@ -1,5 +1,5 @@
 /* Dueling Duets service worker: works offline, loads fast, updates itself. */
-const VERSION = '20261211140420';
+const VERSION = '20261211140851';
 const CORE = `dd-core-${VERSION}`;
 const RUNTIME = `dd-runtime-${VERSION}`;
 const PRECACHE = [
@@ -10,7 +10,8 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CORE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // Cache each file on its own, so one missing file never blocks the app from installing
+  event.waitUntil(caches.open(CORE).then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

@@ -6,6 +6,6 @@
   ],
   "rewrites": [
     { "source": "/campmaid/", "destination": "/campmaid.html" },
-    { "source": "/admin/analytics", "destination": "/analytics.html" }
+    { "source": "/admin/analytics", "destination": "/analytics" }
   ]
 }
