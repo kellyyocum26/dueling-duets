@@ -1,5 +1,5 @@
 /* Dueling Duets service worker: works offline, loads fast, updates itself. */
-const VERSION = '20261211142101';
+const VERSION = '20261211142746';
 const CORE = `dd-core-${VERSION}`;
 const RUNTIME = `dd-runtime-${VERSION}`;
 const PRECACHE = ["/", "/campmaid", "/auditions", "/runtime.js", "/preact.min.umd.js", "/offline.html", "/site.webmanifest", "/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/campmaid-logo-cream.png", "/durango-hero-graded.jpg", "/snowflakes-dim.svg", "/snowflakes-lit.svg"];

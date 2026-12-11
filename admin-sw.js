@@ -1,5 +1,5 @@
 /* Dueling Duets Admin service worker: works offline, loads fast, updates itself. */
-const VERSION = '20261211142101';
+const VERSION = '20261211142746';
 const CORE = `ddadmin-core-${VERSION}`;
 const RUNTIME = `ddadmin-runtime-${VERSION}`;
 const PRECACHE = ["/admin", "/admin/login", "/admin/dashboard", "/admin/analytics", "/runtime.js", "/preact.min.umd.js", "/offline.html", "/admin/manifest.webmanifest", "/admin-favicon.svg", "/admin-favicon-32.png", "/admin-apple-touch-icon.png", "/admin-icon-192.png", "/admin-icon-512.png", "/campmaid-logo-cream.png", "/durango-hero-graded.jpg"];

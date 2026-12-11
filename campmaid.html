@@ -283,11 +283,11 @@ class Component extends DCLogic {
     const subLabels = ['Checking your link', 'Platform: ' + platform, 'Looking for #DuelingDuets #InDurangoForChristmas', 'Sending for approval', finalLabel];
     const submit = () => {
       if (!ok || (s.sub >= 0 && s.mail !== 'failed')) return;
-      this.setState({ sub: 0, mail: null });
+      this.setState({ sub: 0, mail: null }); this.sentAt = Date.now();
       this.notify('Dueling Duets CampMaid Submission', { Contest: 'CampMaid Christmas Duet Contest', 'Performer or band': s.name.trim(), Category: ways[s.way].title,
         'Post link': s.url.trim(), Platform: platform, 'Permission to share': s.agree ? 'Yes' : 'No' }).then((m) => this.setState({ mail: m }));
       clearInterval(this.t2);
-      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 4 && this.state.mail === null) { this.setState({ sub: 3 }); return; }
+      this.t2 = setInterval(() => { const n = this.state.sub + 1; if (n >= 4 && this.state.mail === null && Date.now() - this.sentAt < 6000) { this.setState({ sub: 3 }); return; } // the email keeps sending in the background after 6s
         if (n >= 5) clearInterval(this.t2); this.setState({ sub: n }); }, 650);
     };
     const pct = Math.round(Math.min(s.load, 5) / 5 * 100);
