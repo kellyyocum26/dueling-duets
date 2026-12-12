@@ -171,14 +171,14 @@ section,footer{position:relative;z-index:1}
 <sc-for list="{{ shown }}" as="e">
 <div class="card" id="{{ e.anchor }}" style="overflow: hidden; display: flex; flex-direction: column; border-color: {{ e.border }};">
 <a href="{{ e.post_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ e.watchLabel }}" style="aspect-ratio: 16 / 10; background: #173A27; position: relative; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #F3EDE2;">
-<sc-if value="{{ e.thumb }}"><img src="{{ e.thumb }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></sc-if>
-<sc-if value="{{ e.noThumb }}"><span style="position: absolute; bottom: 14px; right: 14px; font: 700 15px Inter, sans-serif; color: #A9B8AC;">{{ e.platform }}</span></sc-if>
+<sc-if value="{{ e.thumb }}"><img src="{{ e.thumb }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;"></sc-if>
+<sc-if value="{{ e.noThumb }}"><span aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, #1F4A33 0%, #102A1E 55%, #0B1E15 100%), url(/snowflakes-dim.svg); background-blend-mode: screen;"></span><span aria-hidden="true" style="position: absolute; left: 16px; bottom: 10px; font: 800 64px/1 'Bricolage Grotesque', sans-serif; color: rgba(243,237,226,.14);">{{ e.initial }}</span><span style="position: absolute; bottom: 14px; right: 14px; font: 600 13px Inter, sans-serif; color: #C9C2B6;">Watch on {{ e.platform }}</span></sc-if>
 <span style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(11,30,21,.85); font-size: 12px; font-weight: 600;">{{ e.category }}</span>
 <span style="position: absolute; right: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: #F2C14E; color: #0B1E15; font-size: 12px; font-weight: 700;">{{ e.rank }}</span>
 <span style="position: relative; width: 56px; height: 56px; border-radius: 50%; background: #C62B36; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#FFFFFF"></path></svg></span>
 </a>
 <div style="padding: 18px; display: flex; align-items: center; gap: 12px;">
-<div style="flex: 1; min-width: 0;"><div style="font: 700 20px 'Bricolage Grotesque', sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ e.performer }}</div><div style="font-size: 14px; color: #A9B8AC;">{{ e.votesLabel }}</div></div>
+<div style="flex: 1; min-width: 0;"><div style="font: 700 20px/1.15 'Bricolage Grotesque', sans-serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;">{{ e.performer }}</div><div style="font-size: 14px; color: #A9B8AC;">{{ e.votesLabel }}</div></div>
 <button type="button" class="btn" onClick="{{ e.vote }}" style="background: {{ e.voteBg }}; color: {{ e.voteFg }}; padding: 0 18px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"></path></svg>{{ e.voteLabel }}</button>
 <button type="button" class="btn" onClick="{{ e.share }}" aria-label="{{ e.shareLabel }}" style="background: #14311F; color: #F3EDE2; padding: 0 14px; border: 1px solid #2A5A3E;"><sc-if value="{{ e.shared }}"><span style="font-size: 13px;">Copied</span></sc-if><sc-if value="{{ e.notShared }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg></sc-if></button>
 </div>
@@ -334,7 +334,7 @@ class Component extends DCLogic {
     super(p);
     let voted = null; try { voted = localStorage.getItem('cm-voted'); } catch (e) {}
     this.state = { load: 0, loading: true, way: 0, name: '', email: '', url: '', agree: false, sub: -1, copied: false, copiedPost: false, mail: null,
-      entries: [], filter: 'All', voted, sharedId: null, vEntry: null, vEmail: '', vCat: '', vOptin: false, vBusy: false, vErr: '', vDone: false };
+      entries: [], thumbs: {}, filter: 'All', voted, sharedId: null, vEntry: null, vEmail: '', vCat: '', vOptin: false, vBusy: false, vErr: '', vDone: false };
   }
   componentDidMount() {
     this.runLoader();
@@ -350,11 +350,30 @@ class Component extends DCLogic {
     return this.rpc('contest_list_entries', { p_contest: CONTEST }).then((rows) => {
       if (!Array.isArray(rows)) return;
       this.setState({ entries: rows });
+      this.loadThumbs(rows);
       if (first) { // a shared link (?entry=id) opens straight to that performance's vote window
         const id = new URLSearchParams(location.search).get('entry');
         const hit = id && rows.find((r) => r.id === id);
         if (hit) this.openVote(hit);
       }
+    });
+  }
+  loadThumbs(rows) {
+    // Card pictures: a saved one in Storage (scripts/contest_thumb.py), else TikTok's live preview. YouTube is built in thumbOf().
+    this.thumbTried = this.thumbTried || {};
+    rows.forEach((e) => {
+      if (this.thumbTried[e.id] || this.thumbOf(e.post_url)) return;
+      this.thumbTried[e.id] = true;
+      const saved = SB_URL + '/storage/v1/object/public/contest-thumbs/' + e.id + '.jpg';
+      const img = new Image();
+      img.onload = () => this.setState({ thumbs: Object.assign({}, this.state.thumbs, { [e.id]: saved }) });
+      img.onerror = () => {
+        if (!/tiktok\.com/.test(e.post_url)) return;
+        fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(e.post_url)).then((r) => r.json())
+          .then((j) => { if (j && j.thumbnail_url) this.setState({ thumbs: Object.assign({}, this.state.thumbs, { [e.id]: j.thumbnail_url }) }); })
+          .catch(() => {});
+      };
+      img.src = saved;
     });
   }
   openVote(entry) { this.setState({ vEntry: entry, vErr: '', vDone: false, vCat: '' }); }
@@ -435,8 +454,8 @@ class Component extends DCLogic {
       .sort((a, b) => new Date(b.approved_at || b.created_at) - new Date(a.approved_at || a.created_at)).slice(0, 3)
       .map((e) => ({ performer: e.performer, href: '#entry-' + e.id, label: 'Watch ' + e.performer + "'s new video" }));
     const shown = ranked.filter((e) => s.filter === 'All' || e.category === s.filter).map((e) => {
-      const thumb = this.thumbOf(e.post_url), mine = s.voted === e.id;
-      return { ...e, anchor: 'entry-' + e.id, thumb, noThumb: !thumb, rank: '#' + e.place, votesLabel: plural(e.votes),
+      const thumb = s.thumbs[e.id] || this.thumbOf(e.post_url), mine = s.voted === e.id;
+      return { ...e, anchor: 'entry-' + e.id, thumb, noThumb: !thumb, rank: '#' + e.place, initial: (e.performer || '?').trim().charAt(0).toUpperCase(), votesLabel: plural(e.votes),
         border: mine ? '#F2C14E' : '#1F4430', watchLabel: 'Watch ' + e.performer + ' on ' + e.platform,
         voteLabel: mine ? 'Voted' : 'Vote', voteBg: mine ? '#8FD1A6' : '#C62B36', voteFg: mine ? '#0B1E15' : '#FFFFFF',
         vote: () => { if (!mine) this.openVote(e); },
